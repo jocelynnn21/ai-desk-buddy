@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+data/*
+!data/.gitkeep
+models/*.task
+models/*.pt
+runs/
+models/baseline/
+
+# Local editor / OS / history files
+.DS_Store
+.Rhistory
+.RData
+.env
+.env.*
+!.env.example
+*.log
+firmware/**/build/
