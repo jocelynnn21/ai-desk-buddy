@@ -1,0 +1,21 @@
+{
+  "session_id": "20261203T014136Z_0d445332d4e0",
+  "participant_id": "P1",
+  "behavior": "reading_writing",
+  "label": "Focused",
+  "status": "completed",
+  "requested_duration_s": 60.0,
+  "elapsed_s": 60.00499833421782,
+  "target_fps": 5,
+  "achieved_fps": 4.999583506844715,
+  "rows": 300,
+  "valid_feature_rows": 273,
+  "width": 640,
+  "height": 480,
+  "notes": "",
+  "schema_version": 2,
+  "model": "face_landmarker.task",
+  "phone_model": "yolo11n.pt",
+  "phone_confidence_threshold": 0.25,
+  "raw_images_saved": false
+}
