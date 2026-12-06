@@ -1,0 +1,2 @@
+# Preserve collector CSV bytes so training-report SHA256 values remain valid.
+data/**/*.csv -text whitespace=cr-at-eol

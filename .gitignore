@@ -6,7 +6,6 @@ data/*
 models/*.task
 models/*.pt
 runs/
-models/baseline/
 
 # Local editor / OS / history files
 .DS_Store
@@ -18,4 +17,25 @@ models/baseline/
 *.log
 firmware/**/build/
 
-models/presence/
+
+# Shared completed feature datasets (no raw camera media)
+!data/recordings/
+data/recordings/*
+!data/recordings/*.csv
+!data/recordings/*.json
+data/recordings/excluded/
+data/recordings/P1_20261206T021640Z_82d0e9fa5281.json
+!data/recordings_v3/
+data/recordings_v3/*
+!data/recordings_v3/*.csv
+!data/recordings_v3/*.json
+
+# Share trained classifiers and reports, keep backups local
+models/baseline/*
+!models/baseline/focus_model.joblib
+!models/baseline/training_report.json
+!models/baseline/model_comparison.json
+models/presence/*
+!models/presence/focus_model.joblib
+!models/presence/training_report.json
+!models/presence/behavior_evaluation.json

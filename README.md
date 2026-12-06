@@ -357,3 +357,9 @@ python predict_live.py --model models/presence/focus_model.joblib --serial-port 
 ```
 
 缺少新版数据时训练会给出错误，不会生成虚假的新版模型。无需更新 ESP32 固件。诊断日志也会记录人体框/数量等字段，但它没有真实行为标签，不能直接当训练数据。
+
+## GitHub 已包含的数据与模型
+
+当前仓库已包含 P1 的 **25 段完整特征录制（6,747 行）**、schema-2/schema-3 两个项目训练分类器和评估报告。之前关于“数据/分类模型只保留本机”的说明已由本节取代；试录、失败录制、备份、虚拟环境及上游 MediaPipe/YOLO 权重仍不上传。
+
+克隆后可以直接使用已有分类模型；仍需安装依赖并执行 `python setup_model.py` 下载特征提取器。数据版本、模型限制和划分说明见 [共享数据与模型](DATASET.md)。

@@ -1,0 +1,52 @@
+{
+  "scope": "raw classifier; no temporal smoothing or presence veto; P1 session holdout only",
+  "results": [
+    {
+      "behavior": "computer",
+      "expected": "Focused",
+      "rows": 225,
+      "correct_rate": 0.0044444444444444444,
+      "predictions": {
+        "Distracted": 224,
+        "Focused": 1
+      }
+    },
+    {
+      "behavior": "reading_writing",
+      "expected": "Focused",
+      "rows": 225,
+      "correct_rate": 1.0,
+      "predictions": {
+        "Focused": 225
+      }
+    },
+    {
+      "behavior": "looking_away",
+      "expected": "Distracted",
+      "rows": 225,
+      "correct_rate": 1.0,
+      "predictions": {
+        "Distracted": 225
+      }
+    },
+    {
+      "behavior": "phone",
+      "expected": "Distracted",
+      "rows": 225,
+      "correct_rate": 0.7511111111111111,
+      "predictions": {
+        "Distracted": 169,
+        "Focused": 56
+      }
+    },
+    {
+      "behavior": "absent",
+      "expected": "Absent",
+      "rows": 225,
+      "correct_rate": 1.0,
+      "predictions": {
+        "Absent": 225
+      }
+    }
+  ]
+}

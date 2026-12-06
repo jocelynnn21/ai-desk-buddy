@@ -1,0 +1,22 @@
+{
+  "session_id": "20261206T025353Z_0f58f93ef968",
+  "participant_id": "P1",
+  "behavior": "computer",
+  "label": "Focused",
+  "status": "completed",
+  "requested_duration_s": 45.0,
+  "elapsed_s": 45.00347262527794,
+  "target_fps": 5,
+  "achieved_fps": 4.999614182520219,
+  "rows": 225,
+  "valid_feature_rows": 225,
+  "width": 640,
+  "height": 480,
+  "notes": "person feature protocol; take 2; ",
+  "schema_version": 3,
+  "model": "face_landmarker.task",
+  "phone_model": "yolo11n.pt",
+  "phone_confidence_threshold": 0.25,
+  "person_confidence_threshold": 0.25,
+  "raw_images_saved": false
+}

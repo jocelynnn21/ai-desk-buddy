@@ -1,0 +1,96 @@
+{
+  "evaluation_scope": "raw per-frame RF only; no runtime person-presence guard or temporal smoothing",
+  "test_session_ids": [
+    "20261206T022804Z_934eb8e9dbeb",
+    "20261206T022936Z_ea3c54620235",
+    "20261206T023134Z_60f6b765d318",
+    "20261206T023300Z_eaa9c5652593",
+    "20261206T023456Z_728a8d1acb88"
+  ],
+  "models": {
+    "previous": {
+      "accuracy": 0.424,
+      "macro_f1": 0.3875689666115126,
+      "per_behavior": {
+        "computer": {
+          "correct_fraction": 0.04666666666666667,
+          "predicted_counts": {
+            "Distracted": 286,
+            "Focused": 14
+          }
+        },
+        "reading_writing": {
+          "correct_fraction": 0.006666666666666667,
+          "predicted_counts": {
+            "Absent": 10,
+            "Distracted": 288,
+            "Focused": 2
+          }
+        },
+        "looking_away": {
+          "correct_fraction": 0.11,
+          "predicted_counts": {
+            "Absent": 267,
+            "Distracted": 33
+          }
+        },
+        "phone": {
+          "correct_fraction": 0.9566666666666667,
+          "predicted_counts": {
+            "Absent": 1,
+            "Distracted": 287,
+            "Focused": 12
+          }
+        },
+        "absent": {
+          "correct_fraction": 1.0,
+          "predicted_counts": {
+            "Absent": 300
+          }
+        }
+      }
+    },
+    "retrained": {
+      "accuracy": 0.6606666666666666,
+      "macro_f1": 0.6242586518656081,
+      "per_behavior": {
+        "computer": {
+          "correct_fraction": 0.8466666666666667,
+          "predicted_counts": {
+            "Distracted": 46,
+            "Focused": 254
+          }
+        },
+        "reading_writing": {
+          "correct_fraction": 0.9666666666666667,
+          "predicted_counts": {
+            "Absent": 10,
+            "Focused": 290
+          }
+        },
+        "looking_away": {
+          "correct_fraction": 0.05333333333333334,
+          "predicted_counts": {
+            "Absent": 267,
+            "Distracted": 16,
+            "Focused": 17
+          }
+        },
+        "phone": {
+          "correct_fraction": 0.43666666666666665,
+          "predicted_counts": {
+            "Absent": 1,
+            "Distracted": 131,
+            "Focused": 168
+          }
+        },
+        "absent": {
+          "correct_fraction": 1.0,
+          "predicted_counts": {
+            "Absent": 300
+          }
+        }
+      }
+    }
+  }
+}

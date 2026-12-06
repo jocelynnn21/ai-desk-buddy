@@ -1,0 +1,21 @@
+{
+  "session_id": "20261206T022249Z_43e3639ee355",
+  "participant_id": "P1",
+  "behavior": "phone",
+  "label": "Distracted",
+  "status": "completed",
+  "requested_duration_s": 60.0,
+  "elapsed_s": 60.024809250142425,
+  "target_fps": 5,
+  "achieved_fps": 4.9979334169943765,
+  "rows": 300,
+  "valid_feature_rows": 229,
+  "width": 640,
+  "height": 480,
+  "notes": "additional raised-phone session",
+  "schema_version": 2,
+  "model": "face_landmarker.task",
+  "phone_model": "yolo11n.pt",
+  "phone_confidence_threshold": 0.25,
+  "raw_images_saved": false
+}

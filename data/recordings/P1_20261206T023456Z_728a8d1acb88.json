@@ -1,0 +1,21 @@
+{
+  "session_id": "20261206T023456Z_728a8d1acb88",
+  "participant_id": "P1",
+  "behavior": "absent",
+  "label": "Absent",
+  "status": "completed",
+  "requested_duration_s": 60.0,
+  "elapsed_s": 60.007578833028674,
+  "target_fps": 5,
+  "achieved_fps": 4.999368510346854,
+  "rows": 300,
+  "valid_feature_rows": 0,
+  "width": 640,
+  "height": 480,
+  "notes": "additional full round; take 3",
+  "schema_version": 2,
+  "model": "face_landmarker.task",
+  "phone_model": "yolo11n.pt",
+  "phone_confidence_threshold": 0.25,
+  "raw_images_saved": false
+}

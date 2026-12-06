@@ -1,0 +1,193 @@
+{
+  "created_utc": "2026-12-06T03:06:17.021267+00:00",
+  "exploratory": true,
+  "sklearn_version": "1.7.2",
+  "schema_version": 3,
+  "features": [
+    "face_detected",
+    "feature_valid",
+    "pitch_deg",
+    "yaw_deg",
+    "roll_deg",
+    "ear_left",
+    "ear_right",
+    "ear_mean",
+    "gaze_x",
+    "gaze_y",
+    "phone_detected",
+    "phone_count",
+    "phone_confidence",
+    "phone_x1",
+    "phone_y1",
+    "phone_x2",
+    "phone_y2",
+    "phone_area",
+    "person_detected",
+    "person_count",
+    "person_confidence",
+    "person_x1",
+    "person_y1",
+    "person_x2",
+    "person_y2",
+    "person_area"
+  ],
+  "training_rows": 1125,
+  "training_class_counts": {
+    "Focused": 450,
+    "Distracted": 450,
+    "Absent": 225
+  },
+  "train_sessions": [
+    "20261206T024558Z_f4f909bd95b4",
+    "20261206T024736Z_cdaad0d14bc5",
+    "20261206T024854Z_7369252acc46",
+    "20261206T025023Z_242ae01db09a",
+    "20261206T025153Z_8131a3757730"
+  ],
+  "test_sessions": [
+    "20261206T025353Z_0f58f93ef968",
+    "20261206T025503Z_d9bf110631ef",
+    "20261206T025620Z_9824c4fb4282",
+    "20261206T025722Z_6eed8b6aeb29",
+    "20261206T030129Z_3d86da610685"
+  ],
+  "participants": [
+    "P1"
+  ],
+  "sources": [
+    {
+      "path": "data/recordings_v3/P1_20261206T024558Z_f4f909bd95b4.csv",
+      "sha256": "9eca9bf87c1257f578c4c3188c3fcc5637b8681d8ba0083cdf42aadcaaaf9593",
+      "session_id": "20261206T024558Z_f4f909bd95b4",
+      "behavior": "computer",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T024736Z_cdaad0d14bc5.csv",
+      "sha256": "0745c5c5d6f0bba555af946158a58e11fbc95e341262a5d844980156d8d5d486",
+      "session_id": "20261206T024736Z_cdaad0d14bc5",
+      "behavior": "reading_writing",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T024854Z_7369252acc46.csv",
+      "sha256": "a75bad4bd996a7f9e37d98cf66f9996397963178bb24bf25d1cc789800ceaaf0",
+      "session_id": "20261206T024854Z_7369252acc46",
+      "behavior": "looking_away",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025023Z_242ae01db09a.csv",
+      "sha256": "fbe1d431f61fa925b4299c282167818483f71be2c0aa598529a8e75c879d05ae",
+      "session_id": "20261206T025023Z_242ae01db09a",
+      "behavior": "phone",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025153Z_8131a3757730.csv",
+      "sha256": "71f1a1a60d50b7d814eae11d717791e9f288b26b0b562edffeaaa2b61b76e9e1",
+      "session_id": "20261206T025153Z_8131a3757730",
+      "behavior": "absent",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025353Z_0f58f93ef968.csv",
+      "sha256": "4e7e84b48c44c875223f696dfef0ddc79c608f31fabb697b925e47105b375479",
+      "session_id": "20261206T025353Z_0f58f93ef968",
+      "behavior": "computer",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025503Z_d9bf110631ef.csv",
+      "sha256": "4722f3d81cb075729ff23f91bef524a5883659c6af09fcc6b7ddf4dee36d6f55",
+      "session_id": "20261206T025503Z_d9bf110631ef",
+      "behavior": "reading_writing",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025620Z_9824c4fb4282.csv",
+      "sha256": "675e8a5a5704370b2dfb55bf4ec7689507dc443fa8e83f148fce5cfc6f8649c0",
+      "session_id": "20261206T025620Z_9824c4fb4282",
+      "behavior": "looking_away",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T025722Z_6eed8b6aeb29.csv",
+      "sha256": "93268d73295078f07c22931a9a6e5641b7158a8acc7801c51f571f7097ac7c77",
+      "session_id": "20261206T025722Z_6eed8b6aeb29",
+      "behavior": "phone",
+      "rows": 225
+    },
+    {
+      "path": "data/recordings_v3/P1_20261206T030129Z_3d86da610685.csv",
+      "sha256": "6538dc73b0cef2dddf84eb6e2c0fdf10ec9a1270b7a77cdde5969baf7db46a3a",
+      "session_id": "20261206T030129Z_3d86da610685",
+      "behavior": "absent",
+      "rows": 225
+    }
+  ],
+  "evaluation": {
+    "method": "latest complete session per behavior held out",
+    "rows": 1125,
+    "classes": [
+      "Absent",
+      "Distracted",
+      "Focused"
+    ],
+    "confusion_matrix": [
+      [
+        225,
+        0,
+        0
+      ],
+      [
+        0,
+        394,
+        56
+      ],
+      [
+        0,
+        224,
+        226
+      ]
+    ],
+    "classification_report": {
+      "Absent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 225.0
+      },
+      "Distracted": {
+        "precision": 0.6375404530744336,
+        "recall": 0.8755555555555555,
+        "f1-score": 0.7378277153558053,
+        "support": 450.0
+      },
+      "Focused": {
+        "precision": 0.8014184397163121,
+        "recall": 0.5022222222222222,
+        "f1-score": 0.6174863387978142,
+        "support": 450.0
+      },
+      "accuracy": 0.7511111111111111,
+      "macro avg": {
+        "precision": 0.8129862975969152,
+        "recall": 0.7925925925925926,
+        "f1-score": 0.7851046847178731,
+        "support": 1125.0
+      },
+      "weighted avg": {
+        "precision": 0.7755835571162982,
+        "recall": 0.7511111111111111,
+        "f1-score": 0.7421256216614478,
+        "support": 1125.0
+      }
+    }
+  },
+  "limitations": [
+    "Session holdout is not participant holdout; results do not establish unseen-person generalization.",
+    "Phone detector false positives and missing faces remain in the input data.",
+    "RF probability scores are uncalibrated and do not measure psychological attention."
+  ]
+}
