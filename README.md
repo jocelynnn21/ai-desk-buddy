@@ -1,5 +1,7 @@
 # AI Desk Buddy — pre-hardware collection
 
+> **当前采集已升级到 schema 3（含人体特征）**。新数据写入 `data/recordings_v3/`，训练输出 `models/presence/`；旧 `data/recordings/` 与 `models/baseline/` 保留。请优先按文末“新版人体特征采集”操作。文中 schema-2 训练结果属于历史实验，不能当作新版模型结果。
+
 Ready-to-record Python pipeline: webcam → MediaPipe Face Landmarker + YOLO11n → face / phone features → labeled CSV. Collection remains available separately; an optional exploratory Random Forest training and live prediction workflow is now included below. This folder was empty at implementation time.
 
 ## macOS 组员运行指南
@@ -56,31 +58,31 @@ export DESK_BUDDY_PARTICIPANT=P1
 看电脑、正常打字：
 
 ```bash
-python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior computer --duration 60 --countdown 10 --output data/recordings
+python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior computer --duration 60 --countdown 10 --output data/recordings_v3
 ```
 
 低头阅读、写笔记：
 
 ```bash
-python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior reading_writing --duration 60 --countdown 10 --output data/recordings
+python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior reading_writing --duration 60 --countdown 10 --output data/recordings_v3
 ```
 
 持续看向学习材料以外的地方：
 
 ```bash
-python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior looking_away --duration 60 --countdown 10 --output data/recordings
+python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior looking_away --duration 60 --countdown 10 --output data/recordings_v3
 ```
 
 举起手机使用（手机须进入摄像头画面，尽量同时保留脸部）：
 
 ```bash
-python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior phone --duration 60 --countdown 10 --output data/recordings
+python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior phone --duration 60 --countdown 10 --output data/recordings_v3
 ```
 
 离开座位及摄像头画面（倒计时结束前离开，录制结束后再回来）：
 
 ```bash
-python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior absent --duration 60 --countdown 10 --output data/recordings
+python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上面的组员设置命令}" --behavior absent --duration 60 --countdown 10 --output data/recordings_v3
 ```
 
 需要提前结束时，在预览窗口按 **Q / Esc**，或在 Terminal 按 **Ctrl-C**。提前结束的片段会保留，请检查 JSON 中的状态，必要时重新录制。
@@ -88,7 +90,7 @@ python collect_data.py --participant "${DESK_BUDDY_PARTICIPANT:?请先运行上�
 ### 4. 打开录制文件夹
 
 ```bash
-open data/recordings
+open data/recordings_v3
 ```
 
 每次录制会生成同名的 `.csv` 和 `.json` 文件。检查 JSON 的 `status` 是否为 `completed`、`rows` 是否约为 300（60 秒 × 5 FPS）、`achieved_fps` 是否接近 5。除 `absent` 外，还要检查 `valid_feature_rows`；大量无效行应先检查光线和摄像头位置。实际 FPS 可能低于目标值。
@@ -297,3 +299,61 @@ python predict_live.py --serial-port /dev/cu.usbserial-5B8E6151121 --diagnostic-
 更新后关闭旧预测进程，再运行原命令即可，不用烧录 OLED 固件或重训。测试时先保持坐姿转头超过 5 秒：若 `person=1`，最终结果不应是 Absent。再真正离开画面：模型预测 Absent 且无脸无人持续 3 秒后才会显示 Absent。
 
 人体检测阈值仍为 0.25，尚未做实际准确率验证。只拍到局部头部、遮挡或光线不好时可能漏检人；连续漏检仍可能误判离座。画面中的其他人/人像也可能阻止离座判断。本逻辑只适用于单人画面，不能证明椅子上是否有人。采集范围应尽量含头部与肩部；后续若要把人体特征用于分类，需要扩展正式数据 schema 并重新录制。
+
+## 外接按钮开启 Focus 模式
+
+当前 I²C OLED 固件支持外接常开按钮：**D27 → 按钮 → GND**，内部上拉，不接电源。短按开启，再按关闭；开机默认关闭。开启后连续 Distracted 5 秒才短鸣，冷却 30 秒；关闭立即静音，串口断连超过 3 秒自动退出。按钮仅控制提醒会话，Mac/Pi 的检测程序仍须手动启动。
+
+重新上传 `firmware/desk_buddy_i2c/desk_buddy_i2c.ino` 后生效；无需改动现有 Python 命令。此前演示程序直接鸣叫的步骤，现在需要先按按钮开启。完整接线与测试见 [Focus 按钮指南](firmware/FOCUS_BUTTON.md)。
+
+
+## 新版人体特征采集（schema 3，当前推荐流程）
+
+为处理“转头无脸被判离座”，采集器现在对同一帧同时提取人体与手机特征，保持 640×480、目标 5 FPS。新增 `person_detected`、`person_count`、`person_confidence`、`person_x1/y1/x2/y2`、`person_area`。框坐标按画面归一化，选最高置信度的人体框；未检出时 count/confidence=0、几何留空。这是检测结果，不是座位占用真值。
+
+### 先检查预览
+
+机位固定并尽量拍到头部和肩膀。先试录 10 秒，观察人体框及 `person=1`；保持坐姿转头、低头时也应能检测到人。若只拍到局部头部导致频繁漏检，先改善取景，再正式录。画面只保留一人，避免背景人像。
+
+```bash
+source .venv/bin/activate
+python collect_data.py --participant P1 --behavior computer --duration 10 --countdown 10 --output data/practice_v3
+```
+
+### 按提示录两轮对照数据
+
+```bash
+python record_round.py --participant P1 --duration 45 --takes 2
+```
+
+P2/P3 改成各自 ID，外接摄像头可加 `--source 1`。每段开始前在 Terminal 按 Enter，并可填写动作/光线备注，再有 10 秒准备时间；不会自动训练。两轮共十段，每段 45 秒，目标约 225 行。
+
+- 电脑操作：自然看屏幕、打字和鼠标操作。
+- 阅读写字：一段可用 Apple Pencil、一段用普通笔，在备注中区分；不使用手机。自然低头，避免刻意迎合镜头。
+- 看向别处：保持坐在座位中，转头看左右；尽量保持人体在画面，不用离开座位代替转头。
+- 手机：举起并实际使用，手机应在画面里，尽量保留脸部；检查橙色框是否确实框到手机，不是笔/手。换自然握持角度，记录遮挡条件。
+- 离座：倒计时结束前离开整个画面，结束后再回来；检查人脸和人体检测都为 0。
+
+不要因为检测失败就修改真实行为标签。以上动作仍映射原五种行为、三种状态；人体特征有助于区分离座，但无法独立判断阅读和看向别处，所以不能保证直接提高准确率。
+
+### 用新版数据训练
+
+```bash
+python train_model.py
+```
+
+默认仅读取 `data/recordings_v3/` 中完整的 schema-3 CSV/JSON；五种行为必须齐全。只有一轮时会训练供试用但不报告独立测试准确率；至少两段/行为时，留出每种行为最新一整个 session 做测试。后续正式评估仍需另一位参与者或未用于调参的新数据，不能把反复查看过的测试集当作最终验证。
+
+输出 `models/presence/focus_model.joblib` 与报告，**不会覆盖旧 baseline 模型**。旧 schema-2 数据没有人体特征且无原始画面，不能补成“没有人”，本次训练不混用它们。如确需重跑旧实验，显式执行：
+
+```bash
+python train_model.py --schema 2 --data data/recordings --output models/baseline
+```
+
+实时预测在新版模型存在时默认加载它，否则仍加载旧 baseline；启动会打印实际模型和 schema。也可明确指定：
+
+```bash
+python predict_live.py --model models/presence/focus_model.joblib --serial-port /dev/cu.usbserial-5B8E6151121
+```
+
+缺少新版数据时训练会给出错误，不会生成虚假的新版模型。无需更新 ESP32 固件。诊断日志也会记录人体框/数量等字段，但它没有真实行为标签，不能直接当训练数据。

@@ -65,8 +65,9 @@ class CollectionTests(unittest.TestCase):
                 '--duration','.45','--countdown','.001','--no-preview','--output',directory])
             class Phone:
                 def __init__(self, model): pass
-                def extract(self, frame):
-                    return phone_features(np.array([[.1,.2,.3,.6]]), [.9])
+                def extract_with_presence(self, frame):
+                    return (phone_features(np.array([[.1,.2,.3,.6]]), [.9]),
+                            {k.replace('phone_', 'person_'):v for k,v in phone_features([],[]).items()})
                 def close(self): pass
             path = collect(args, Source, Extractor, Phone)
             with path.open() as file:
@@ -81,6 +82,9 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(all(intervals >= .19))
             metadata = json.loads(path.with_suffix('.json').read_text())
             self.assertEqual(metadata['status'], 'completed')
+            self.assertEqual(metadata['schema_version'], 3)
+            self.assertEqual(rows[0]['person_detected'], '0')
+            self.assertEqual(rows[0]['person_x1'], '')
             self.assertEqual(metadata['rows'], len(rows))
             self.assertTrue(Source.closed and Extractor.closed)
 

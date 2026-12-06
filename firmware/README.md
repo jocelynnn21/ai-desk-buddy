@@ -1,5 +1,7 @@
 # HUZZAH + displays + buzzer
 
+**Pi 4 communication check:** [USB serial round-trip test](PI_COMM_TEST.md) verifies a matching Feather reply before running the existing status demo.
+
 **Current hardware: four-wire I2C OLED. Start with [I2C OLED wiring and test](I2C_OLED.md).** The ST7789 instructions below are retained for the previous screen; do not use its eight-wire mapping for the OLED.
 
 Architecture: Mac (or later Pi) runs MediaPipe/YOLO/classifier → USB serial → Feather drives LCD and buzzer. HUZZAH is not ESP32-EYE: this implementation does not capture images on the Feather. No Wi-Fi credentials needed.

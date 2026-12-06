@@ -11,7 +11,7 @@ class PredictionLog:
         self.file = Path(path).open('x', newline='')
         self.writer = csv.DictWriter(self.file, fieldnames=[
             'timestamp_utc','elapsed_s','predicted_label','smoothed_label',
-            'output_label','output_score','guard_reason','person_detected','person_confidence',
+            'output_label','output_score','guard_reason',
             *MODEL_FEATURES, *['score_'+c for c in self.classes],
             *['smoothed_score_'+c for c in self.classes]])
         self.writer.writeheader()

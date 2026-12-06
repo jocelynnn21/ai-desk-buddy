@@ -62,3 +62,7 @@ arduino-cli compile --fqbn esp32:esp32:adafruit_feather_esp32_v2 firmware/desk_b
 User confirmed the display works after the I2C test. Keep the working driver selection when moving to the main sketch; this does not establish the chip identity from a part marking. Full status/serial/buzzer integration remains to be checked on hardware.
 
 References: [Feather V2 official pinouts](https://learn.adafruit.com/adafruit-esp32-feather-v2/pinouts), [Adafruit SH110X driver](https://github.com/adafruit/Adafruit_SH110x), [Adafruit SSD1306 driver](https://github.com/adafruit/Adafruit_SSD1306).
+
+## Focus 模式外接按钮（当前主固件）
+
+已加入 D27↔按钮↔GND 的启停控制，默认 FOCUS OFF；上传当前主固件后需要先按按钮开启才会鸣叫。接线、去抖、断连策略和测试见 [按钮说明](FOCUS_BUTTON.md)。主机继续传送状态，当前 I²C 固件自行计时提醒；上文演示中的蜂鸣须在 Focus 开启后验证。

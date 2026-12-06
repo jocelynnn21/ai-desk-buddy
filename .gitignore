@@ -17,3 +17,5 @@ models/baseline/
 !.env.example
 *.log
 firmware/**/build/
+
+models/presence/

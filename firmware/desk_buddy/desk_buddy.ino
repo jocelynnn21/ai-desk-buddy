@@ -42,6 +42,14 @@ void showStatus(const char *state, int score) {
 }
 
 void receiveLine() {
+  // Diagnostic round trip; does not change display, buzzer or heartbeat state.
+  if (!strncmp(line, "PING1,", 6)) {
+    const char *token = line + 6;
+    size_t length = strlen(token);
+    if (length != 16 || strspn(token, "0123456789abcdef") != length) return;
+    Serial.printf("PONG1,%s\n", token);
+    return;
+  }
   char state[16]; int score, alert, end = 0;
   if (sscanf(line, "BUDDY1,%15[^,],%d,%d%n", state, &score, &alert, &end) != 3 ||
       line[end] != '\0' || score < 0 || score > 100 || (alert != 0 && alert != 1)) return;

@@ -27,9 +27,9 @@ class TrainingTests(unittest.TestCase):
         directory = Path(__file__).resolve().parents[1]/'data/recordings'
         if not directory.is_dir() or not list(directory.glob('*.csv')):
             self.skipTest('Local participant recordings are not distributed')
-        sessions = load_sessions(directory)
+        sessions = load_sessions(directory, schema_version=2)
         with tempfile.TemporaryDirectory() as out:
-            report = train(directory, Path(out))
+            report = train(directory, Path(out), schema_version=2)
             bundle = joblib.load(Path(out)/'focus_model.joblib')
             prediction = bundle['pipeline'].predict(sessions[0]['x'][:2])
             self.assertEqual(len(prediction),2)

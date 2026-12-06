@@ -10,7 +10,7 @@ from camera import OpenCVSource
 from config import FPS
 from feature_extractor import FeatureExtractor
 from object_detector import PhoneDetector
-from train_model import MODEL_FEATURES, vector
+from train_model import MODEL_FEATURES, LEGACY_FEATURES, vector
 from hardware_output import SerialOutput
 from prediction_log import PredictionLog
 from presence_guard import PresenceGuard
@@ -21,14 +21,16 @@ ROOT = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--diagnostic-log', type=Path, help='Optional new CSV path for numeric prediction diagnostics; no images')
-    parser.add_argument('--model', type=Path, default=ROOT/'models/baseline/focus_model.joblib')
+    parser.add_argument('--model', type=Path, default=(ROOT/'models/presence/focus_model.joblib' if (ROOT/'models/presence/focus_model.joblib').exists() else ROOT/'models/baseline/focus_model.joblib'))
     parser.add_argument('--serial-port', help='Optional HUZZAH USB serial device')
     parser.add_argument('--source', default='0')
     args = parser.parse_args()
     # Load only a model created locally by train_model.py, not an untrusted joblib file.
     bundle = joblib.load(args.model)
-    if tuple(bundle['features']) != MODEL_FEATURES or bundle['schema_version'] != 2:
+    if not ((bundle['schema_version'] == 3 and tuple(bundle['features']) == MODEL_FEATURES) or
+            (bundle['schema_version'] == 2 and tuple(bundle['features']) == LEGACY_FEATURES)):
         raise ValueError('Incompatible model features; retrain using current code')
+    print(f"Loaded schema-{bundle['schema_version']} model: {args.model}")
     face = phone = camera = output = log = None
     recent = deque(maxlen=5)
     guard = PresenceGuard()
@@ -53,7 +55,7 @@ def main():
                 phone_features, presence = phone.extract_with_presence(frame)
                 latest.update(phone_features)
                 latest.update(presence)
-                probabilities = bundle['pipeline'].predict_proba([vector(latest)])[0]
+                probabilities = bundle['pipeline'].predict_proba([vector(latest, bundle['features'])])[0]
                 recent.append(probabilities)
                 average = np.mean(recent, axis=0)
                 best = int(np.argmax(average))

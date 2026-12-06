@@ -5,6 +5,9 @@ import numpy as np
 PHONE_FIELDS = ('phone_detected', 'phone_count', 'phone_confidence',
                 'phone_x1', 'phone_y1', 'phone_x2', 'phone_y2', 'phone_area')
 
+PERSON_FIELDS = ('person_detected', 'person_count', 'person_confidence',
+                 'person_x1', 'person_y1', 'person_x2', 'person_y2', 'person_area')
+
 
 def phone_features(boxes, confidences):
     """Normalized xyxy boxes, highest-confidence phone selected for geometry."""
@@ -52,8 +55,9 @@ class PhoneDetector:
         confidence = result.boxes.conf.cpu().numpy()
         phones = np.isin(ids, self.classes)
         persons = np.isin(ids, self.person_classes)
-        presence = dict(person_detected=int(persons.any()),
-                        person_confidence=float(confidence[persons].max()) if persons.any() else 0.0)
+        # Same normalized highest-confidence-box convention as phone features.
+        presence = {key.replace('phone_', 'person_'): value for key, value in
+                    phone_features(boxes[persons], confidence[persons]).items()}
         return phone_features(boxes[phones], confidence[phones]), presence
 
     def close(self):

@@ -14,35 +14,37 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.pipeline import make_pipeline
 from config import BEHAVIORS, FEATURES
-from object_detector import PHONE_FIELDS
+from object_detector import PHONE_FIELDS, PERSON_FIELDS
 
 ROOT = Path(__file__).resolve().parent
-MODEL_FEATURES = (*FEATURES, *PHONE_FIELDS)
+LEGACY_FEATURES = (*FEATURES, *PHONE_FIELDS)
+MODEL_FEATURES = (*LEGACY_FEATURES, *PERSON_FIELDS)
 CLASSES = ['Absent', 'Distracted', 'Focused']
 
 
-def vector(features):
+def vector(features, names=MODEL_FEATURES):
     """Only sensor features: never identity, behavior, label, timestamps or session."""
     result = []
-    for name in MODEL_FEATURES:
+    for name in names:
         value = features.get(name)
         result.append(float(value) if value not in (None, '') else np.nan)
     return result
 
 
-def load_sessions(directory):
+def load_sessions(directory, schema_version=3):
+    names = MODEL_FEATURES if schema_version == 3 else LEGACY_FEATURES
     sessions = []
     seen = set()
     for path in sorted(directory.glob('*.csv')):
         meta = json.loads(path.with_suffix('.json').read_text())
-        if meta.get('status') != 'completed' or meta.get('schema_version') != 2:
+        if meta.get('status') != 'completed' or meta.get('schema_version') != schema_version:
             continue
         if meta['session_id'] in seen:
             raise ValueError('Duplicate session: ' + meta['session_id'])
         seen.add(meta['session_id'])
         with path.open() as file:
             reader = csv.DictReader(file)
-            if not set(MODEL_FEATURES).issubset(reader.fieldnames or []):
+            if not set(names).issubset(reader.fieldnames or []):
                 raise ValueError(f'Missing feature columns: {path}')
             rows = list(reader)
         if not rows or len(rows) != meta['rows']:
@@ -53,13 +55,13 @@ def load_sessions(directory):
                 row['behavior'] != meta['behavior'] or
                 row['label'] != BEHAVIORS[meta['behavior']]):
                 raise ValueError(f'Inconsistent labels/identity: {path}')
-        x = np.array([vector(row) for row in rows])
+        x = np.array([vector(row, names) for row in rows])
         if np.isinf(x).any():
             raise ValueError(f'Infinite features: {path}')
         sessions.append(dict(path=str(path), metadata=meta, x=x,
                              sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     if set(s['metadata']['behavior'] for s in sessions) != set(BEHAVIORS):
-        raise ValueError('Need completed schema-2 sessions for all five behaviors')
+        raise ValueError(f'Need completed schema-{schema_version} sessions for all five behaviors; do not invent missing person features for old recordings')
     return sessions
 
 
@@ -80,8 +82,9 @@ def arrays(sessions, indices):
             np.concatenate([[sessions[i]['metadata']['label']]*len(sessions[i]['x']) for i in indices]))
 
 
-def train(data_dir, output):
-    sessions = load_sessions(data_dir)
+def train(data_dir, output, schema_version=3):
+    names = MODEL_FEATURES if schema_version == 3 else LEGACY_FEATURES
+    sessions = load_sessions(data_dir, schema_version)
     train_indices, test_indices = split_sessions(sessions)
     x, y = arrays(sessions, train_indices)
     pipeline = make_pipeline(SimpleImputer(strategy='median', add_indicator=True,
@@ -90,7 +93,7 @@ def train(data_dir, output):
                                class_weight='balanced', random_state=42, n_jobs=-1))
     pipeline.fit(x, y)
     report = dict(created_utc=datetime.now(timezone.utc).isoformat(),
-        exploratory=True, sklearn_version=sklearn.__version__, features=list(MODEL_FEATURES),
+        exploratory=True, sklearn_version=sklearn.__version__, schema_version=schema_version, features=list(names),
         training_rows=len(y), training_class_counts=dict(Counter(y)),
         train_sessions=[sessions[i]['metadata']['session_id'] for i in train_indices],
         test_sessions=[sessions[i]['metadata']['session_id'] for i in test_indices],
@@ -112,8 +115,8 @@ def train(data_dir, output):
     else:
         report['limitations'].insert(0, 'Not evaluated: need at least two independent sessions per behavior; no random frame split or training accuracy is reported.')
     output.mkdir(parents=True, exist_ok=True)
-    joblib.dump(dict(pipeline=pipeline, features=MODEL_FEATURES,
-                     schema_version=2, report=report), output/'focus_model.joblib')
+    joblib.dump(dict(pipeline=pipeline, features=names,
+                     schema_version=schema_version, report=report), output/'focus_model.joblib')
     (output/'training_report.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({k: report[k] for k in ('training_rows','training_class_counts','evaluation','limitations')}, indent=2))
     print('Saved model and report to', output)
@@ -122,7 +125,8 @@ def train(data_dir, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data', type=Path, default=ROOT/'data/recordings')
-    parser.add_argument('--output', type=Path, default=ROOT/'models/baseline')
+    parser.add_argument('--data', type=Path, default=ROOT/'data/recordings_v3')
+    parser.add_argument('--output', type=Path, default=ROOT/'models/presence')
+    parser.add_argument('--schema', type=int, choices=(2,3), default=3, help='3 for new person features; 2 only for explicit legacy training')
     args = parser.parse_args()
-    train(args.data, args.output)
+    train(args.data, args.output, args.schema)

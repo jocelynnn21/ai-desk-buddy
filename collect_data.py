@@ -39,7 +39,7 @@ def parser():
     p.add_argument('--source', default='0', help='Camera index or HTTP/MJPEG URL')
     p.add_argument('--model', type=Path, default=ROOT/'models/face_landmarker.task')
     p.add_argument('--phone-model', type=Path, default=ROOT/'models/yolo11n.pt')
-    p.add_argument('--output', type=Path, default=ROOT/'data')
+    p.add_argument('--output', type=Path, default=ROOT/'data/recordings_v3')
     p.add_argument('--no-preview', action='store_true', help='Use Ctrl-C to stop')
     p.add_argument('--notes', default='', help='Lighting, distance, posture, etc.; avoid personal information')
     return p
@@ -82,7 +82,9 @@ def collect(args, source_factory=OpenCVSource, extractor_factory=FeatureExtracto
                     break
                 if now >= next_sample:
                     features = extractor.extract(frame, int((now-started)*1000))
-                    features.update(phone.extract(frame))
+                    phone_features, presence = phone.extract_with_presence(frame)
+                    features.update(phone_features)
+                    features.update(presence)
                     writer.writerow(dict(participant_id=args.participant, session_id=session,
                         behavior=args.behavior, label=BEHAVIORS[args.behavior],
                         timestamp_utc=datetime.now(timezone.utc).isoformat(),
@@ -102,6 +104,13 @@ def collect(args, source_factory=OpenCVSource, extractor_factory=FeatureExtracto
                                     cv2.FONT_HERSHEY_SIMPLEX, .5, (0,165,255), 1)
                     cv2.putText(frame, f'{args.behavior} | {rows} rows | Q to stop', (10,30),
                                 cv2.FONT_HERSHEY_SIMPLEX, .6, (0,255,0), 2)
+                    if rows:
+                        cv2.putText(frame, f"person={features['person_detected']} conf={features['person_confidence']:.2f}",
+                                    (10,55), cv2.FONT_HERSHEY_SIMPLEX, .55, (255,255,0), 1)
+                        if features['person_detected']:
+                            px1,py1,px2,py2 = (int(features[key]*size) for key,size in zip(
+                                ('person_x1','person_y1','person_x2','person_y2'),(WIDTH,HEIGHT,WIDTH,HEIGHT)))
+                            cv2.rectangle(frame,(px1,py1),(px2,py2),(255,255,0),1)
                     cv2.imshow('AI Desk Buddy', frame)
                     if cv2.waitKey(1) & 0xff in (27, ord('q')):
                         status = 'stopped'
@@ -129,8 +138,8 @@ def collect(args, source_factory=OpenCVSource, extractor_factory=FeatureExtracto
             behavior=args.behavior, label=BEHAVIORS[args.behavior], status=status,
             requested_duration_s=args.duration, elapsed_s=elapsed, target_fps=FPS,
             achieved_fps=rows/elapsed if elapsed else 0, rows=rows, valid_feature_rows=valid,
-            width=WIDTH, height=HEIGHT, notes=args.notes, schema_version=2,
-            model=args.model.name, phone_model=args.phone_model.name, phone_confidence_threshold=0.25, raw_images_saved=False)
+            width=WIDTH, height=HEIGHT, notes=args.notes, schema_version=3,
+            model=args.model.name, phone_model=args.phone_model.name, phone_confidence_threshold=0.25, person_confidence_threshold=0.25, raw_images_saved=False)
         base.with_suffix('.json').write_text(json.dumps(metadata, indent=2)+'\n')
         print(f'{status}: {rows} rows ({valid} valid feature rows); {base}')
     return base.with_suffix('.csv')
