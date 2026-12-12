@@ -1,0 +1,1 @@
+Vosk 0.3.45 Linux ARM64 and vosk-model-small-en-us-0.15 (Apache 2.0). Pronunciations adapted from CMUdict (stress marks removed, primary variants only). Requires arecord. Enable microphone in the panel. Open the panel after boot to sync local clock.

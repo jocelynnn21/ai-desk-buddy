@@ -1,0 +1,1632 @@
+RESUME  start
+RESUME  please start
+RESUME  buddy start
+RESUME  hey buddy start
+RESUME  could you start
+RESUME  can you start
+RESUME  would you please start
+RESUME  okay start
+RESUME  desk buddy start
+RESUME  now start
+RESUME  please buddy start
+RESUME  could you please start
+RESUME  begin
+RESUME  please begin
+RESUME  buddy begin
+RESUME  hey buddy begin
+RESUME  could you begin
+RESUME  can you begin
+RESUME  would you please begin
+RESUME  okay begin
+RESUME  desk buddy begin
+RESUME  now begin
+RESUME  please buddy begin
+RESUME  could you please begin
+RESUME  resume
+RESUME  please resume
+RESUME  buddy resume
+RESUME  hey buddy resume
+RESUME  could you resume
+RESUME  can you resume
+RESUME  would you please resume
+RESUME  okay resume
+RESUME  desk buddy resume
+RESUME  now resume
+RESUME  please buddy resume
+RESUME  could you please resume
+RESUME  continue
+RESUME  please continue
+RESUME  buddy continue
+RESUME  hey buddy continue
+RESUME  could you continue
+RESUME  can you continue
+RESUME  would you please continue
+RESUME  okay continue
+RESUME  desk buddy continue
+RESUME  now continue
+RESUME  please buddy continue
+RESUME  could you please continue
+RESUME  go ahead
+RESUME  please go ahead
+RESUME  buddy go ahead
+RESUME  hey buddy go ahead
+RESUME  could you go ahead
+RESUME  can you go ahead
+RESUME  would you please go ahead
+RESUME  okay go ahead
+RESUME  desk buddy go ahead
+RESUME  now go ahead
+RESUME  please buddy go ahead
+RESUME  could you please go ahead
+RESUME  get started
+RESUME  please get started
+RESUME  buddy get started
+RESUME  hey buddy get started
+RESUME  could you get started
+RESUME  can you get started
+RESUME  would you please get started
+RESUME  okay get started
+RESUME  desk buddy get started
+RESUME  now get started
+RESUME  please buddy get started
+RESUME  could you please get started
+RESUME  start tracking
+RESUME  please start tracking
+RESUME  buddy start tracking
+RESUME  hey buddy start tracking
+RESUME  could you start tracking
+RESUME  can you start tracking
+RESUME  would you please start tracking
+RESUME  okay start tracking
+RESUME  desk buddy start tracking
+RESUME  now start tracking
+RESUME  please buddy start tracking
+RESUME  could you please start tracking
+RESUME  start counting
+RESUME  please start counting
+RESUME  buddy start counting
+RESUME  hey buddy start counting
+RESUME  could you start counting
+RESUME  can you start counting
+RESUME  would you please start counting
+RESUME  okay start counting
+RESUME  desk buddy start counting
+RESUME  now start counting
+RESUME  please buddy start counting
+RESUME  could you please start counting
+RESUME  start studying
+RESUME  please start studying
+RESUME  buddy start studying
+RESUME  hey buddy start studying
+RESUME  could you start studying
+RESUME  can you start studying
+RESUME  would you please start studying
+RESUME  okay start studying
+RESUME  desk buddy start studying
+RESUME  now start studying
+RESUME  please buddy start studying
+RESUME  could you please start studying
+RESUME  begin tracking
+RESUME  please begin tracking
+RESUME  buddy begin tracking
+RESUME  hey buddy begin tracking
+RESUME  could you begin tracking
+RESUME  can you begin tracking
+RESUME  would you please begin tracking
+RESUME  okay begin tracking
+RESUME  desk buddy begin tracking
+RESUME  now begin tracking
+RESUME  please buddy begin tracking
+RESUME  could you please begin tracking
+RESUME  resume tracking
+RESUME  please resume tracking
+RESUME  buddy resume tracking
+RESUME  hey buddy resume tracking
+RESUME  could you resume tracking
+RESUME  can you resume tracking
+RESUME  would you please resume tracking
+RESUME  okay resume tracking
+RESUME  desk buddy resume tracking
+RESUME  now resume tracking
+RESUME  please buddy resume tracking
+RESUME  could you please resume tracking
+RESUME  keep going
+RESUME  please keep going
+RESUME  buddy keep going
+RESUME  hey buddy keep going
+RESUME  could you keep going
+RESUME  can you keep going
+RESUME  would you please keep going
+RESUME  okay keep going
+RESUME  desk buddy keep going
+RESUME  now keep going
+RESUME  please buddy keep going
+RESUME  could you please keep going
+RESUME  carry on
+RESUME  please carry on
+RESUME  buddy carry on
+RESUME  hey buddy carry on
+RESUME  could you carry on
+RESUME  can you carry on
+RESUME  would you please carry on
+RESUME  okay carry on
+RESUME  desk buddy carry on
+RESUME  now carry on
+RESUME  please buddy carry on
+RESUME  could you please carry on
+RESUME  activate tracking
+RESUME  please activate tracking
+RESUME  buddy activate tracking
+RESUME  hey buddy activate tracking
+RESUME  could you activate tracking
+RESUME  can you activate tracking
+RESUME  would you please activate tracking
+RESUME  okay activate tracking
+RESUME  desk buddy activate tracking
+RESUME  now activate tracking
+RESUME  please buddy activate tracking
+RESUME  could you please activate tracking
+RESUME  turn on tracking
+RESUME  please turn on tracking
+RESUME  buddy turn on tracking
+RESUME  hey buddy turn on tracking
+RESUME  could you turn on tracking
+RESUME  can you turn on tracking
+RESUME  would you please turn on tracking
+RESUME  okay turn on tracking
+RESUME  desk buddy turn on tracking
+RESUME  now turn on tracking
+RESUME  please buddy turn on tracking
+RESUME  could you please turn on tracking
+RESUME  start focus
+RESUME  please start focus
+RESUME  buddy start focus
+RESUME  hey buddy start focus
+RESUME  could you start focus
+RESUME  can you start focus
+RESUME  would you please start focus
+RESUME  okay start focus
+RESUME  desk buddy start focus
+RESUME  now start focus
+RESUME  please buddy start focus
+RESUME  could you please start focus
+RESUME  start a session
+RESUME  please start a session
+RESUME  buddy start a session
+RESUME  hey buddy start a session
+RESUME  could you start a session
+RESUME  can you start a session
+RESUME  would you please start a session
+RESUME  okay start a session
+RESUME  desk buddy start a session
+RESUME  now start a session
+RESUME  please buddy start a session
+RESUME  could you please start a session
+RESUME  start the timer
+RESUME  please start the timer
+RESUME  buddy start the timer
+RESUME  hey buddy start the timer
+RESUME  could you start the timer
+RESUME  can you start the timer
+RESUME  would you please start the timer
+RESUME  okay start the timer
+RESUME  desk buddy start the timer
+RESUME  now start the timer
+RESUME  please buddy start the timer
+RESUME  could you please start the timer
+RESUME  start monitoring
+RESUME  please start monitoring
+RESUME  buddy start monitoring
+RESUME  hey buddy start monitoring
+RESUME  could you start monitoring
+RESUME  can you start monitoring
+RESUME  would you please start monitoring
+RESUME  okay start monitoring
+RESUME  desk buddy start monitoring
+RESUME  now start monitoring
+RESUME  please buddy start monitoring
+RESUME  could you please start monitoring
+RESUME  restart tracking
+RESUME  please restart tracking
+RESUME  buddy restart tracking
+RESUME  hey buddy restart tracking
+RESUME  could you restart tracking
+RESUME  can you restart tracking
+RESUME  would you please restart tracking
+RESUME  okay restart tracking
+RESUME  desk buddy restart tracking
+RESUME  now restart tracking
+RESUME  please buddy restart tracking
+RESUME  could you please restart tracking
+RESUME  enable detection
+RESUME  please enable detection
+RESUME  buddy enable detection
+RESUME  hey buddy enable detection
+RESUME  could you enable detection
+RESUME  can you enable detection
+RESUME  would you please enable detection
+RESUME  okay enable detection
+RESUME  desk buddy enable detection
+RESUME  now enable detection
+RESUME  please buddy enable detection
+RESUME  could you please enable detection
+RESUME  start detection
+RESUME  please start detection
+RESUME  buddy start detection
+RESUME  hey buddy start detection
+RESUME  could you start detection
+RESUME  can you start detection
+RESUME  would you please start detection
+RESUME  okay start detection
+RESUME  desk buddy start detection
+RESUME  now start detection
+RESUME  please buddy start detection
+RESUME  could you please start detection
+RESUME  back to work
+RESUME  please back to work
+RESUME  buddy back to work
+RESUME  hey buddy back to work
+RESUME  could you back to work
+RESUME  can you back to work
+RESUME  would you please back to work
+RESUME  okay back to work
+RESUME  desk buddy back to work
+RESUME  now back to work
+RESUME  please buddy back to work
+RESUME  could you please back to work
+RESUME  track me
+RESUME  please track me
+RESUME  buddy track me
+RESUME  hey buddy track me
+RESUME  could you track me
+RESUME  can you track me
+RESUME  would you please track me
+RESUME  okay track me
+RESUME  desk buddy track me
+RESUME  now track me
+RESUME  please buddy track me
+RESUME  could you please track me
+PAUSE  pause
+PAUSE  please pause
+PAUSE  buddy pause
+PAUSE  hey buddy pause
+PAUSE  could you pause
+PAUSE  can you pause
+PAUSE  would you please pause
+PAUSE  okay pause
+PAUSE  desk buddy pause
+PAUSE  now pause
+PAUSE  please buddy pause
+PAUSE  could you please pause
+PAUSE  stop
+PAUSE  please stop
+PAUSE  buddy stop
+PAUSE  hey buddy stop
+PAUSE  could you stop
+PAUSE  can you stop
+PAUSE  would you please stop
+PAUSE  okay stop
+PAUSE  desk buddy stop
+PAUSE  now stop
+PAUSE  please buddy stop
+PAUSE  could you please stop
+PAUSE  hold on
+PAUSE  please hold on
+PAUSE  buddy hold on
+PAUSE  hey buddy hold on
+PAUSE  could you hold on
+PAUSE  can you hold on
+PAUSE  would you please hold on
+PAUSE  okay hold on
+PAUSE  desk buddy hold on
+PAUSE  now hold on
+PAUSE  please buddy hold on
+PAUSE  could you please hold on
+PAUSE  take a break
+PAUSE  please take a break
+PAUSE  buddy take a break
+PAUSE  hey buddy take a break
+PAUSE  could you take a break
+PAUSE  can you take a break
+PAUSE  would you please take a break
+PAUSE  okay take a break
+PAUSE  desk buddy take a break
+PAUSE  now take a break
+PAUSE  please buddy take a break
+PAUSE  could you please take a break
+PAUSE  stop tracking
+PAUSE  please stop tracking
+PAUSE  buddy stop tracking
+PAUSE  hey buddy stop tracking
+PAUSE  could you stop tracking
+PAUSE  can you stop tracking
+PAUSE  would you please stop tracking
+PAUSE  okay stop tracking
+PAUSE  desk buddy stop tracking
+PAUSE  now stop tracking
+PAUSE  please buddy stop tracking
+PAUSE  could you please stop tracking
+PAUSE  pause tracking
+PAUSE  please pause tracking
+PAUSE  buddy pause tracking
+PAUSE  hey buddy pause tracking
+PAUSE  could you pause tracking
+PAUSE  can you pause tracking
+PAUSE  would you please pause tracking
+PAUSE  okay pause tracking
+PAUSE  desk buddy pause tracking
+PAUSE  now pause tracking
+PAUSE  please buddy pause tracking
+PAUSE  could you please pause tracking
+PAUSE  stop counting
+PAUSE  please stop counting
+PAUSE  buddy stop counting
+PAUSE  hey buddy stop counting
+PAUSE  could you stop counting
+PAUSE  can you stop counting
+PAUSE  would you please stop counting
+PAUSE  okay stop counting
+PAUSE  desk buddy stop counting
+PAUSE  now stop counting
+PAUSE  please buddy stop counting
+PAUSE  could you please stop counting
+PAUSE  pause counting
+PAUSE  please pause counting
+PAUSE  buddy pause counting
+PAUSE  hey buddy pause counting
+PAUSE  could you pause counting
+PAUSE  can you pause counting
+PAUSE  would you please pause counting
+PAUSE  okay pause counting
+PAUSE  desk buddy pause counting
+PAUSE  now pause counting
+PAUSE  please buddy pause counting
+PAUSE  could you please pause counting
+PAUSE  end session
+PAUSE  please end session
+PAUSE  buddy end session
+PAUSE  hey buddy end session
+PAUSE  could you end session
+PAUSE  can you end session
+PAUSE  would you please end session
+PAUSE  okay end session
+PAUSE  desk buddy end session
+PAUSE  now end session
+PAUSE  please buddy end session
+PAUSE  could you please end session
+PAUSE  end the session
+PAUSE  please end the session
+PAUSE  buddy end the session
+PAUSE  hey buddy end the session
+PAUSE  could you end the session
+PAUSE  can you end the session
+PAUSE  would you please end the session
+PAUSE  okay end the session
+PAUSE  desk buddy end the session
+PAUSE  now end the session
+PAUSE  please buddy end the session
+PAUSE  could you please end the session
+PAUSE  stop the timer
+PAUSE  please stop the timer
+PAUSE  buddy stop the timer
+PAUSE  hey buddy stop the timer
+PAUSE  could you stop the timer
+PAUSE  can you stop the timer
+PAUSE  would you please stop the timer
+PAUSE  okay stop the timer
+PAUSE  desk buddy stop the timer
+PAUSE  now stop the timer
+PAUSE  please buddy stop the timer
+PAUSE  could you please stop the timer
+PAUSE  pause the timer
+PAUSE  please pause the timer
+PAUSE  buddy pause the timer
+PAUSE  hey buddy pause the timer
+PAUSE  could you pause the timer
+PAUSE  can you pause the timer
+PAUSE  would you please pause the timer
+PAUSE  okay pause the timer
+PAUSE  desk buddy pause the timer
+PAUSE  now pause the timer
+PAUSE  please buddy pause the timer
+PAUSE  could you please pause the timer
+PAUSE  stop monitoring
+PAUSE  please stop monitoring
+PAUSE  buddy stop monitoring
+PAUSE  hey buddy stop monitoring
+PAUSE  could you stop monitoring
+PAUSE  can you stop monitoring
+PAUSE  would you please stop monitoring
+PAUSE  okay stop monitoring
+PAUSE  desk buddy stop monitoring
+PAUSE  now stop monitoring
+PAUSE  please buddy stop monitoring
+PAUSE  could you please stop monitoring
+PAUSE  disable detection
+PAUSE  please disable detection
+PAUSE  buddy disable detection
+PAUSE  hey buddy disable detection
+PAUSE  could you disable detection
+PAUSE  can you disable detection
+PAUSE  would you please disable detection
+PAUSE  okay disable detection
+PAUSE  desk buddy disable detection
+PAUSE  now disable detection
+PAUSE  please buddy disable detection
+PAUSE  could you please disable detection
+PAUSE  stop detection
+PAUSE  please stop detection
+PAUSE  buddy stop detection
+PAUSE  hey buddy stop detection
+PAUSE  could you stop detection
+PAUSE  can you stop detection
+PAUSE  would you please stop detection
+PAUSE  okay stop detection
+PAUSE  desk buddy stop detection
+PAUSE  now stop detection
+PAUSE  please buddy stop detection
+PAUSE  could you please stop detection
+PAUSE  turn off tracking
+PAUSE  please turn off tracking
+PAUSE  buddy turn off tracking
+PAUSE  hey buddy turn off tracking
+PAUSE  could you turn off tracking
+PAUSE  can you turn off tracking
+PAUSE  would you please turn off tracking
+PAUSE  okay turn off tracking
+PAUSE  desk buddy turn off tracking
+PAUSE  now turn off tracking
+PAUSE  please buddy turn off tracking
+PAUSE  could you please turn off tracking
+PAUSE  suspend tracking
+PAUSE  please suspend tracking
+PAUSE  buddy suspend tracking
+PAUSE  hey buddy suspend tracking
+PAUSE  could you suspend tracking
+PAUSE  can you suspend tracking
+PAUSE  would you please suspend tracking
+PAUSE  okay suspend tracking
+PAUSE  desk buddy suspend tracking
+PAUSE  now suspend tracking
+PAUSE  please buddy suspend tracking
+PAUSE  could you please suspend tracking
+PAUSE  pause detection
+PAUSE  please pause detection
+PAUSE  buddy pause detection
+PAUSE  hey buddy pause detection
+PAUSE  could you pause detection
+PAUSE  can you pause detection
+PAUSE  would you please pause detection
+PAUSE  okay pause detection
+PAUSE  desk buddy pause detection
+PAUSE  now pause detection
+PAUSE  please buddy pause detection
+PAUSE  could you please pause detection
+PAUSE  stop studying
+PAUSE  please stop studying
+PAUSE  buddy stop studying
+PAUSE  hey buddy stop studying
+PAUSE  could you stop studying
+PAUSE  can you stop studying
+PAUSE  would you please stop studying
+PAUSE  okay stop studying
+PAUSE  desk buddy stop studying
+PAUSE  now stop studying
+PAUSE  please buddy stop studying
+PAUSE  could you please stop studying
+PAUSE  pause focus
+PAUSE  please pause focus
+PAUSE  buddy pause focus
+PAUSE  hey buddy pause focus
+PAUSE  could you pause focus
+PAUSE  can you pause focus
+PAUSE  would you please pause focus
+PAUSE  okay pause focus
+PAUSE  desk buddy pause focus
+PAUSE  now pause focus
+PAUSE  please buddy pause focus
+PAUSE  could you please pause focus
+PAUSE  hold tracking
+PAUSE  please hold tracking
+PAUSE  buddy hold tracking
+PAUSE  hey buddy hold tracking
+PAUSE  could you hold tracking
+PAUSE  can you hold tracking
+PAUSE  would you please hold tracking
+PAUSE  okay hold tracking
+PAUSE  desk buddy hold tracking
+PAUSE  now hold tracking
+PAUSE  please buddy hold tracking
+PAUSE  could you please hold tracking
+PAUSE  freeze tracking
+PAUSE  please freeze tracking
+PAUSE  buddy freeze tracking
+PAUSE  hey buddy freeze tracking
+PAUSE  could you freeze tracking
+PAUSE  can you freeze tracking
+PAUSE  would you please freeze tracking
+PAUSE  okay freeze tracking
+PAUSE  desk buddy freeze tracking
+PAUSE  now freeze tracking
+PAUSE  please buddy freeze tracking
+PAUSE  could you please freeze tracking
+STATS  status
+STATS  please status
+STATS  buddy status
+STATS  hey buddy status
+STATS  could you status
+STATS  can you status
+STATS  would you please status
+STATS  okay status
+STATS  desk buddy status
+STATS  now status
+STATS  please buddy status
+STATS  could you please status
+STATS  stats
+STATS  please stats
+STATS  buddy stats
+STATS  hey buddy stats
+STATS  could you stats
+STATS  can you stats
+STATS  would you please stats
+STATS  okay stats
+STATS  desk buddy stats
+STATS  now stats
+STATS  please buddy stats
+STATS  could you please stats
+STATS  statistics
+STATS  please statistics
+STATS  buddy statistics
+STATS  hey buddy statistics
+STATS  could you statistics
+STATS  can you statistics
+STATS  would you please statistics
+STATS  okay statistics
+STATS  desk buddy statistics
+STATS  now statistics
+STATS  please buddy statistics
+STATS  could you please statistics
+STATS  summary
+STATS  please summary
+STATS  buddy summary
+STATS  hey buddy summary
+STATS  could you summary
+STATS  can you summary
+STATS  would you please summary
+STATS  okay summary
+STATS  desk buddy summary
+STATS  now summary
+STATS  please buddy summary
+STATS  could you please summary
+STATS  progress
+STATS  please progress
+STATS  buddy progress
+STATS  hey buddy progress
+STATS  could you progress
+STATS  can you progress
+STATS  would you please progress
+STATS  okay progress
+STATS  desk buddy progress
+STATS  now progress
+STATS  please buddy progress
+STATS  could you please progress
+STATS  report
+STATS  please report
+STATS  buddy report
+STATS  hey buddy report
+STATS  could you report
+STATS  can you report
+STATS  would you please report
+STATS  okay report
+STATS  desk buddy report
+STATS  now report
+STATS  please buddy report
+STATS  could you please report
+STATS  overview
+STATS  please overview
+STATS  buddy overview
+STATS  hey buddy overview
+STATS  could you overview
+STATS  can you overview
+STATS  would you please overview
+STATS  okay overview
+STATS  desk buddy overview
+STATS  now overview
+STATS  please buddy overview
+STATS  could you please overview
+STATS  numbers
+STATS  please numbers
+STATS  buddy numbers
+STATS  hey buddy numbers
+STATS  could you numbers
+STATS  can you numbers
+STATS  would you please numbers
+STATS  okay numbers
+STATS  desk buddy numbers
+STATS  now numbers
+STATS  please buddy numbers
+STATS  could you please numbers
+STATS  totals
+STATS  please totals
+STATS  buddy totals
+STATS  hey buddy totals
+STATS  could you totals
+STATS  can you totals
+STATS  would you please totals
+STATS  okay totals
+STATS  desk buddy totals
+STATS  now totals
+STATS  please buddy totals
+STATS  could you please totals
+STATS  my activity
+STATS  please my activity
+STATS  buddy my activity
+STATS  hey buddy my activity
+STATS  could you my activity
+STATS  can you my activity
+STATS  would you please my activity
+STATS  okay my activity
+STATS  desk buddy my activity
+STATS  now my activity
+STATS  please buddy my activity
+STATS  could you please my activity
+STATS  my results
+STATS  please my results
+STATS  buddy my results
+STATS  hey buddy my results
+STATS  could you my results
+STATS  can you my results
+STATS  would you please my results
+STATS  okay my results
+STATS  desk buddy my results
+STATS  now my results
+STATS  please buddy my results
+STATS  could you please my results
+STATS  study report
+STATS  please study report
+STATS  buddy study report
+STATS  hey buddy study report
+STATS  could you study report
+STATS  can you study report
+STATS  would you please study report
+STATS  okay study report
+STATS  desk buddy study report
+STATS  now study report
+STATS  please buddy study report
+STATS  could you please study report
+STATS  session data
+STATS  please session data
+STATS  buddy session data
+STATS  hey buddy session data
+STATS  could you session data
+STATS  can you session data
+STATS  would you please session data
+STATS  okay session data
+STATS  desk buddy session data
+STATS  now session data
+STATS  please buddy session data
+STATS  could you please session data
+STATS  my progress
+STATS  please my progress
+STATS  buddy my progress
+STATS  hey buddy my progress
+STATS  could you my progress
+STATS  can you my progress
+STATS  would you please my progress
+STATS  okay my progress
+STATS  desk buddy my progress
+STATS  now my progress
+STATS  please buddy my progress
+STATS  could you please my progress
+STATS  time breakdown
+STATS  please time breakdown
+STATS  buddy time breakdown
+STATS  hey buddy time breakdown
+STATS  could you time breakdown
+STATS  can you time breakdown
+STATS  would you please time breakdown
+STATS  okay time breakdown
+STATS  desk buddy time breakdown
+STATS  now time breakdown
+STATS  please buddy time breakdown
+STATS  could you please time breakdown
+STATS  study time
+STATS  please study time
+STATS  buddy study time
+STATS  hey buddy study time
+STATS  could you study time
+STATS  can you study time
+STATS  would you please study time
+STATS  okay study time
+STATS  desk buddy study time
+STATS  now study time
+STATS  please buddy study time
+STATS  could you please study time
+STATS  time spent
+STATS  please time spent
+STATS  buddy time spent
+STATS  hey buddy time spent
+STATS  could you time spent
+STATS  can you time spent
+STATS  would you please time spent
+STATS  okay time spent
+STATS  desk buddy time spent
+STATS  now time spent
+STATS  please buddy time spent
+STATS  could you please time spent
+STATS  how long
+STATS  please how long
+STATS  buddy how long
+STATS  hey buddy how long
+STATS  could you how long
+STATS  can you how long
+STATS  would you please how long
+STATS  okay how long
+STATS  desk buddy how long
+STATS  now how long
+STATS  please buddy how long
+STATS  could you please how long
+STATS  how am i doing
+STATS  please how am i doing
+STATS  buddy how am i doing
+STATS  hey buddy how am i doing
+STATS  could you how am i doing
+STATS  can you how am i doing
+STATS  would you please how am i doing
+STATS  okay how am i doing
+STATS  desk buddy how am i doing
+STATS  now how am i doing
+STATS  please buddy how am i doing
+STATS  could you please how am i doing
+STATS  how did i do
+STATS  please how did i do
+STATS  buddy how did i do
+STATS  hey buddy how did i do
+STATS  could you how did i do
+STATS  can you how did i do
+STATS  would you please how did i do
+STATS  okay how did i do
+STATS  desk buddy how did i do
+STATS  now how did i do
+STATS  please buddy how did i do
+STATS  could you please how did i do
+STATS  how much time
+STATS  please how much time
+STATS  buddy how much time
+STATS  hey buddy how much time
+STATS  could you how much time
+STATS  can you how much time
+STATS  would you please how much time
+STATS  okay how much time
+STATS  desk buddy how much time
+STATS  now how much time
+STATS  please buddy how much time
+STATS  could you please how much time
+STATS  session summary
+STATS  please session summary
+STATS  buddy session summary
+STATS  hey buddy session summary
+STATS  could you session summary
+STATS  can you session summary
+STATS  would you please session summary
+STATS  okay session summary
+STATS  desk buddy session summary
+STATS  now session summary
+STATS  please buddy session summary
+STATS  could you please session summary
+STATS  show my stats
+STATS  please show my stats
+STATS  buddy show my stats
+STATS  hey buddy show my stats
+STATS  could you show my stats
+STATS  can you show my stats
+STATS  would you please show my stats
+STATS  okay show my stats
+STATS  desk buddy show my stats
+STATS  now show my stats
+STATS  please buddy show my stats
+STATS  could you please show my stats
+STATS  usage
+STATS  please usage
+STATS  buddy usage
+STATS  hey buddy usage
+STATS  could you usage
+STATS  can you usage
+STATS  would you please usage
+STATS  okay usage
+STATS  desk buddy usage
+STATS  now usage
+STATS  please buddy usage
+STATS  could you please usage
+CLOCK  clock
+CLOCK  please clock
+CLOCK  buddy clock
+CLOCK  hey buddy clock
+CLOCK  could you clock
+CLOCK  can you clock
+CLOCK  would you please clock
+CLOCK  okay clock
+CLOCK  desk buddy clock
+CLOCK  now clock
+CLOCK  please buddy clock
+CLOCK  could you please clock
+CLOCK  time
+CLOCK  please time
+CLOCK  buddy time
+CLOCK  hey buddy time
+CLOCK  could you time
+CLOCK  can you time
+CLOCK  would you please time
+CLOCK  okay time
+CLOCK  desk buddy time
+CLOCK  now time
+CLOCK  please buddy time
+CLOCK  could you please time
+CLOCK  current time
+CLOCK  please current time
+CLOCK  buddy current time
+CLOCK  hey buddy current time
+CLOCK  could you current time
+CLOCK  can you current time
+CLOCK  would you please current time
+CLOCK  okay current time
+CLOCK  desk buddy current time
+CLOCK  now current time
+CLOCK  please buddy current time
+CLOCK  could you please current time
+CLOCK  local time
+CLOCK  please local time
+CLOCK  buddy local time
+CLOCK  hey buddy local time
+CLOCK  could you local time
+CLOCK  can you local time
+CLOCK  would you please local time
+CLOCK  okay local time
+CLOCK  desk buddy local time
+CLOCK  now local time
+CLOCK  please buddy local time
+CLOCK  could you please local time
+CLOCK  what time
+CLOCK  please what time
+CLOCK  buddy what time
+CLOCK  hey buddy what time
+CLOCK  could you what time
+CLOCK  can you what time
+CLOCK  would you please what time
+CLOCK  okay what time
+CLOCK  desk buddy what time
+CLOCK  now what time
+CLOCK  please buddy what time
+CLOCK  could you please what time
+CLOCK  the time
+CLOCK  please the time
+CLOCK  buddy the time
+CLOCK  hey buddy the time
+CLOCK  could you the time
+CLOCK  can you the time
+CLOCK  would you please the time
+CLOCK  okay the time
+CLOCK  desk buddy the time
+CLOCK  now the time
+CLOCK  please buddy the time
+CLOCK  could you please the time
+CLOCK  time now
+CLOCK  please time now
+CLOCK  buddy time now
+CLOCK  hey buddy time now
+CLOCK  could you time now
+CLOCK  can you time now
+CLOCK  would you please time now
+CLOCK  okay time now
+CLOCK  desk buddy time now
+CLOCK  now time now
+CLOCK  please buddy time now
+CLOCK  could you please time now
+CLOCK  what is the time
+CLOCK  please what is the time
+CLOCK  buddy what is the time
+CLOCK  hey buddy what is the time
+CLOCK  could you what is the time
+CLOCK  can you what is the time
+CLOCK  would you please what is the time
+CLOCK  okay what is the time
+CLOCK  desk buddy what is the time
+CLOCK  now what is the time
+CLOCK  please buddy what is the time
+CLOCK  could you please what is the time
+CLOCK  what time is it
+CLOCK  please what time is it
+CLOCK  buddy what time is it
+CLOCK  hey buddy what time is it
+CLOCK  could you what time is it
+CLOCK  can you what time is it
+CLOCK  would you please what time is it
+CLOCK  okay what time is it
+CLOCK  desk buddy what time is it
+CLOCK  now what time is it
+CLOCK  please buddy what time is it
+CLOCK  could you please what time is it
+CLOCK  tell the time
+CLOCK  please tell the time
+CLOCK  buddy tell the time
+CLOCK  hey buddy tell the time
+CLOCK  could you tell the time
+CLOCK  can you tell the time
+CLOCK  would you please tell the time
+CLOCK  okay tell the time
+CLOCK  desk buddy tell the time
+CLOCK  now tell the time
+CLOCK  please buddy tell the time
+CLOCK  could you please tell the time
+CLOCK  show the clock
+CLOCK  please show the clock
+CLOCK  buddy show the clock
+CLOCK  hey buddy show the clock
+CLOCK  could you show the clock
+CLOCK  can you show the clock
+CLOCK  would you please show the clock
+CLOCK  okay show the clock
+CLOCK  desk buddy show the clock
+CLOCK  now show the clock
+CLOCK  please buddy show the clock
+CLOCK  could you please show the clock
+CLOCK  display the time
+CLOCK  please display the time
+CLOCK  buddy display the time
+CLOCK  hey buddy display the time
+CLOCK  could you display the time
+CLOCK  can you display the time
+CLOCK  would you please display the time
+CLOCK  okay display the time
+CLOCK  desk buddy display the time
+CLOCK  now display the time
+CLOCK  please buddy display the time
+CLOCK  could you please display the time
+CLOCK  show the time
+CLOCK  please show the time
+CLOCK  buddy show the time
+CLOCK  hey buddy show the time
+CLOCK  could you show the time
+CLOCK  can you show the time
+CLOCK  would you please show the time
+CLOCK  okay show the time
+CLOCK  desk buddy show the time
+CLOCK  now show the time
+CLOCK  please buddy show the time
+CLOCK  could you please show the time
+CLOCK  clock mode
+CLOCK  please clock mode
+CLOCK  buddy clock mode
+CLOCK  hey buddy clock mode
+CLOCK  could you clock mode
+CLOCK  can you clock mode
+CLOCK  would you please clock mode
+CLOCK  okay clock mode
+CLOCK  desk buddy clock mode
+CLOCK  now clock mode
+CLOCK  please buddy clock mode
+CLOCK  could you please clock mode
+CLOCK  time of day
+CLOCK  please time of day
+CLOCK  buddy time of day
+CLOCK  hey buddy time of day
+CLOCK  could you time of day
+CLOCK  can you time of day
+CLOCK  would you please time of day
+CLOCK  okay time of day
+CLOCK  desk buddy time of day
+CLOCK  now time of day
+CLOCK  please buddy time of day
+CLOCK  could you please time of day
+CLOCK  wall clock
+CLOCK  please wall clock
+CLOCK  buddy wall clock
+CLOCK  hey buddy wall clock
+CLOCK  could you wall clock
+CLOCK  can you wall clock
+CLOCK  would you please wall clock
+CLOCK  okay wall clock
+CLOCK  desk buddy wall clock
+CLOCK  now wall clock
+CLOCK  please buddy wall clock
+CLOCK  could you please wall clock
+CLOCK  digital clock
+CLOCK  please digital clock
+CLOCK  buddy digital clock
+CLOCK  hey buddy digital clock
+CLOCK  could you digital clock
+CLOCK  can you digital clock
+CLOCK  would you please digital clock
+CLOCK  okay digital clock
+CLOCK  desk buddy digital clock
+CLOCK  now digital clock
+CLOCK  please buddy digital clock
+CLOCK  could you please digital clock
+CLOCK  what hour
+CLOCK  please what hour
+CLOCK  buddy what hour
+CLOCK  hey buddy what hour
+CLOCK  could you what hour
+CLOCK  can you what hour
+CLOCK  would you please what hour
+CLOCK  okay what hour
+CLOCK  desk buddy what hour
+CLOCK  now what hour
+CLOCK  please buddy what hour
+CLOCK  could you please what hour
+CLOCK  hours and minutes
+CLOCK  please hours and minutes
+CLOCK  buddy hours and minutes
+CLOCK  hey buddy hours and minutes
+CLOCK  could you hours and minutes
+CLOCK  can you hours and minutes
+CLOCK  would you please hours and minutes
+CLOCK  okay hours and minutes
+CLOCK  desk buddy hours and minutes
+CLOCK  now hours and minutes
+CLOCK  please buddy hours and minutes
+CLOCK  could you please hours and minutes
+CLOCK  time please
+CLOCK  please time please
+CLOCK  buddy time please
+CLOCK  hey buddy time please
+CLOCK  could you time please
+CLOCK  can you time please
+CLOCK  would you please time please
+CLOCK  okay time please
+CLOCK  desk buddy time please
+CLOCK  now time please
+CLOCK  please buddy time please
+CLOCK  could you please time please
+CLOCK  time check
+CLOCK  please time check
+CLOCK  buddy time check
+CLOCK  hey buddy time check
+CLOCK  could you time check
+CLOCK  can you time check
+CLOCK  would you please time check
+CLOCK  okay time check
+CLOCK  desk buddy time check
+CLOCK  now time check
+CLOCK  please buddy time check
+CLOCK  could you please time check
+CLOCK  check the time
+CLOCK  please check the time
+CLOCK  buddy check the time
+CLOCK  hey buddy check the time
+CLOCK  could you check the time
+CLOCK  can you check the time
+CLOCK  would you please check the time
+CLOCK  okay check the time
+CLOCK  desk buddy check the time
+CLOCK  now check the time
+CLOCK  please buddy check the time
+CLOCK  could you please check the time
+DARK  sleep
+DARK  please sleep
+DARK  buddy sleep
+DARK  hey buddy sleep
+DARK  could you sleep
+DARK  can you sleep
+DARK  would you please sleep
+DARK  okay sleep
+DARK  desk buddy sleep
+DARK  now sleep
+DARK  please buddy sleep
+DARK  could you please sleep
+DARK  go to sleep
+DARK  please go to sleep
+DARK  buddy go to sleep
+DARK  hey buddy go to sleep
+DARK  could you go to sleep
+DARK  can you go to sleep
+DARK  would you please go to sleep
+DARK  okay go to sleep
+DARK  desk buddy go to sleep
+DARK  now go to sleep
+DARK  please buddy go to sleep
+DARK  could you please go to sleep
+DARK  screen off
+DARK  please screen off
+DARK  buddy screen off
+DARK  hey buddy screen off
+DARK  could you screen off
+DARK  can you screen off
+DARK  would you please screen off
+DARK  okay screen off
+DARK  desk buddy screen off
+DARK  now screen off
+DARK  please buddy screen off
+DARK  could you please screen off
+DARK  display off
+DARK  please display off
+DARK  buddy display off
+DARK  hey buddy display off
+DARK  could you display off
+DARK  can you display off
+DARK  would you please display off
+DARK  okay display off
+DARK  desk buddy display off
+DARK  now display off
+DARK  please buddy display off
+DARK  could you please display off
+DARK  lights out
+DARK  please lights out
+DARK  buddy lights out
+DARK  hey buddy lights out
+DARK  could you lights out
+DARK  can you lights out
+DARK  would you please lights out
+DARK  okay lights out
+DARK  desk buddy lights out
+DARK  now lights out
+DARK  please buddy lights out
+DARK  could you please lights out
+DARK  lights off
+DARK  please lights off
+DARK  buddy lights off
+DARK  hey buddy lights off
+DARK  could you lights off
+DARK  can you lights off
+DARK  would you please lights off
+DARK  okay lights off
+DARK  desk buddy lights off
+DARK  now lights off
+DARK  please buddy lights off
+DARK  could you please lights off
+DARK  go dark
+DARK  please go dark
+DARK  buddy go dark
+DARK  hey buddy go dark
+DARK  could you go dark
+DARK  can you go dark
+DARK  would you please go dark
+DARK  okay go dark
+DARK  desk buddy go dark
+DARK  now go dark
+DARK  please buddy go dark
+DARK  could you please go dark
+DARK  dark mode
+DARK  please dark mode
+DARK  buddy dark mode
+DARK  hey buddy dark mode
+DARK  could you dark mode
+DARK  can you dark mode
+DARK  would you please dark mode
+DARK  okay dark mode
+DARK  desk buddy dark mode
+DARK  now dark mode
+DARK  please buddy dark mode
+DARK  could you please dark mode
+DARK  blank screen
+DARK  please blank screen
+DARK  buddy blank screen
+DARK  hey buddy blank screen
+DARK  could you blank screen
+DARK  can you blank screen
+DARK  would you please blank screen
+DARK  okay blank screen
+DARK  desk buddy blank screen
+DARK  now blank screen
+DARK  please buddy blank screen
+DARK  could you please blank screen
+DARK  hide the display
+DARK  please hide the display
+DARK  buddy hide the display
+DARK  hey buddy hide the display
+DARK  could you hide the display
+DARK  can you hide the display
+DARK  would you please hide the display
+DARK  okay hide the display
+DARK  desk buddy hide the display
+DARK  now hide the display
+DARK  please buddy hide the display
+DARK  could you please hide the display
+DARK  turn off the screen
+DARK  please turn off the screen
+DARK  buddy turn off the screen
+DARK  hey buddy turn off the screen
+DARK  could you turn off the screen
+DARK  can you turn off the screen
+DARK  would you please turn off the screen
+DARK  okay turn off the screen
+DARK  desk buddy turn off the screen
+DARK  now turn off the screen
+DARK  please buddy turn off the screen
+DARK  could you please turn off the screen
+DARK  turn the screen off
+DARK  please turn the screen off
+DARK  buddy turn the screen off
+DARK  hey buddy turn the screen off
+DARK  could you turn the screen off
+DARK  can you turn the screen off
+DARK  would you please turn the screen off
+DARK  okay turn the screen off
+DARK  desk buddy turn the screen off
+DARK  now turn the screen off
+DARK  please buddy turn the screen off
+DARK  could you please turn the screen off
+DARK  turn off the display
+DARK  please turn off the display
+DARK  buddy turn off the display
+DARK  hey buddy turn off the display
+DARK  could you turn off the display
+DARK  can you turn off the display
+DARK  would you please turn off the display
+DARK  okay turn off the display
+DARK  desk buddy turn off the display
+DARK  now turn off the display
+DARK  please buddy turn off the display
+DARK  could you please turn off the display
+DARK  turn the display off
+DARK  please turn the display off
+DARK  buddy turn the display off
+DARK  hey buddy turn the display off
+DARK  could you turn the display off
+DARK  can you turn the display off
+DARK  would you please turn the display off
+DARK  okay turn the display off
+DARK  desk buddy turn the display off
+DARK  now turn the display off
+DARK  please buddy turn the display off
+DARK  could you please turn the display off
+DARK  switch off the screen
+DARK  please switch off the screen
+DARK  buddy switch off the screen
+DARK  hey buddy switch off the screen
+DARK  could you switch off the screen
+DARK  can you switch off the screen
+DARK  would you please switch off the screen
+DARK  okay switch off the screen
+DARK  desk buddy switch off the screen
+DARK  now switch off the screen
+DARK  please buddy switch off the screen
+DARK  could you please switch off the screen
+DARK  switch the screen off
+DARK  please switch the screen off
+DARK  buddy switch the screen off
+DARK  hey buddy switch the screen off
+DARK  could you switch the screen off
+DARK  can you switch the screen off
+DARK  would you please switch the screen off
+DARK  okay switch the screen off
+DARK  desk buddy switch the screen off
+DARK  now switch the screen off
+DARK  please buddy switch the screen off
+DARK  could you please switch the screen off
+DARK  good night
+DARK  please good night
+DARK  buddy good night
+DARK  hey buddy good night
+DARK  could you good night
+DARK  can you good night
+DARK  would you please good night
+DARK  okay good night
+DARK  desk buddy good night
+DARK  now good night
+DARK  please buddy good night
+DARK  could you please good night
+DARK  bedtime
+DARK  please bedtime
+DARK  buddy bedtime
+DARK  hey buddy bedtime
+DARK  could you bedtime
+DARK  can you bedtime
+DARK  would you please bedtime
+DARK  okay bedtime
+DARK  desk buddy bedtime
+DARK  now bedtime
+DARK  please buddy bedtime
+DARK  could you please bedtime
+DARK  sleep mode
+DARK  please sleep mode
+DARK  buddy sleep mode
+DARK  hey buddy sleep mode
+DARK  could you sleep mode
+DARK  can you sleep mode
+DARK  would you please sleep mode
+DARK  okay sleep mode
+DARK  desk buddy sleep mode
+DARK  now sleep mode
+DARK  please buddy sleep mode
+DARK  could you please sleep mode
+DARK  black screen
+DARK  please black screen
+DARK  buddy black screen
+DARK  hey buddy black screen
+DARK  could you black screen
+DARK  can you black screen
+DARK  would you please black screen
+DARK  okay black screen
+DARK  desk buddy black screen
+DARK  now black screen
+DARK  please buddy black screen
+DARK  could you please black screen
+DARK  dim the screen
+DARK  please dim the screen
+DARK  buddy dim the screen
+DARK  hey buddy dim the screen
+DARK  could you dim the screen
+DARK  can you dim the screen
+DARK  would you please dim the screen
+DARK  okay dim the screen
+DARK  desk buddy dim the screen
+DARK  now dim the screen
+DARK  please buddy dim the screen
+DARK  could you please dim the screen
+DARK  rest your eyes
+DARK  please rest your eyes
+DARK  buddy rest your eyes
+DARK  hey buddy rest your eyes
+DARK  could you rest your eyes
+DARK  can you rest your eyes
+DARK  would you please rest your eyes
+DARK  okay rest your eyes
+DARK  desk buddy rest your eyes
+DARK  now rest your eyes
+DARK  please buddy rest your eyes
+DARK  could you please rest your eyes
+EYES  wake
+EYES  please wake
+EYES  buddy wake
+EYES  hey buddy wake
+EYES  could you wake
+EYES  can you wake
+EYES  would you please wake
+EYES  okay wake
+EYES  desk buddy wake
+EYES  now wake
+EYES  please buddy wake
+EYES  could you please wake
+EYES  wake up
+EYES  please wake up
+EYES  buddy wake up
+EYES  hey buddy wake up
+EYES  could you wake up
+EYES  can you wake up
+EYES  would you please wake up
+EYES  okay wake up
+EYES  desk buddy wake up
+EYES  now wake up
+EYES  please buddy wake up
+EYES  could you please wake up
+EYES  screen on
+EYES  please screen on
+EYES  buddy screen on
+EYES  hey buddy screen on
+EYES  could you screen on
+EYES  can you screen on
+EYES  would you please screen on
+EYES  okay screen on
+EYES  desk buddy screen on
+EYES  now screen on
+EYES  please buddy screen on
+EYES  could you please screen on
+EYES  display on
+EYES  please display on
+EYES  buddy display on
+EYES  hey buddy display on
+EYES  could you display on
+EYES  can you display on
+EYES  would you please display on
+EYES  okay display on
+EYES  desk buddy display on
+EYES  now display on
+EYES  please buddy display on
+EYES  could you please display on
+EYES  lights on
+EYES  please lights on
+EYES  buddy lights on
+EYES  hey buddy lights on
+EYES  could you lights on
+EYES  can you lights on
+EYES  would you please lights on
+EYES  okay lights on
+EYES  desk buddy lights on
+EYES  now lights on
+EYES  please buddy lights on
+EYES  could you please lights on
+EYES  eyes
+EYES  please eyes
+EYES  buddy eyes
+EYES  hey buddy eyes
+EYES  could you eyes
+EYES  can you eyes
+EYES  would you please eyes
+EYES  okay eyes
+EYES  desk buddy eyes
+EYES  now eyes
+EYES  please buddy eyes
+EYES  could you please eyes
+EYES  show your face
+EYES  please show your face
+EYES  buddy show your face
+EYES  hey buddy show your face
+EYES  could you show your face
+EYES  can you show your face
+EYES  would you please show your face
+EYES  okay show your face
+EYES  desk buddy show your face
+EYES  now show your face
+EYES  please buddy show your face
+EYES  could you please show your face
+EYES  show eyes
+EYES  please show eyes
+EYES  buddy show eyes
+EYES  hey buddy show eyes
+EYES  could you show eyes
+EYES  can you show eyes
+EYES  would you please show eyes
+EYES  okay show eyes
+EYES  desk buddy show eyes
+EYES  now show eyes
+EYES  please buddy show eyes
+EYES  could you please show eyes
+EYES  open your eyes
+EYES  please open your eyes
+EYES  buddy open your eyes
+EYES  hey buddy open your eyes
+EYES  could you open your eyes
+EYES  can you open your eyes
+EYES  would you please open your eyes
+EYES  okay open your eyes
+EYES  desk buddy open your eyes
+EYES  now open your eyes
+EYES  please buddy open your eyes
+EYES  could you please open your eyes
+EYES  turn on the screen
+EYES  please turn on the screen
+EYES  buddy turn on the screen
+EYES  hey buddy turn on the screen
+EYES  could you turn on the screen
+EYES  can you turn on the screen
+EYES  would you please turn on the screen
+EYES  okay turn on the screen
+EYES  desk buddy turn on the screen
+EYES  now turn on the screen
+EYES  please buddy turn on the screen
+EYES  could you please turn on the screen
+EYES  turn the screen on
+EYES  please turn the screen on
+EYES  buddy turn the screen on
+EYES  hey buddy turn the screen on
+EYES  could you turn the screen on
+EYES  can you turn the screen on
+EYES  would you please turn the screen on
+EYES  okay turn the screen on
+EYES  desk buddy turn the screen on
+EYES  now turn the screen on
+EYES  please buddy turn the screen on
+EYES  could you please turn the screen on
+EYES  turn on the display
+EYES  please turn on the display
+EYES  buddy turn on the display
+EYES  hey buddy turn on the display
+EYES  could you turn on the display
+EYES  can you turn on the display
+EYES  would you please turn on the display
+EYES  okay turn on the display
+EYES  desk buddy turn on the display
+EYES  now turn on the display
+EYES  please buddy turn on the display
+EYES  could you please turn on the display
+EYES  turn the display on
+EYES  please turn the display on
+EYES  buddy turn the display on
+EYES  hey buddy turn the display on
+EYES  could you turn the display on
+EYES  can you turn the display on
+EYES  would you please turn the display on
+EYES  okay turn the display on
+EYES  desk buddy turn the display on
+EYES  now turn the display on
+EYES  please buddy turn the display on
+EYES  could you please turn the display on
+EYES  switch on the screen
+EYES  please switch on the screen
+EYES  buddy switch on the screen
+EYES  hey buddy switch on the screen
+EYES  could you switch on the screen
+EYES  can you switch on the screen
+EYES  would you please switch on the screen
+EYES  okay switch on the screen
+EYES  desk buddy switch on the screen
+EYES  now switch on the screen
+EYES  please buddy switch on the screen
+EYES  could you please switch on the screen
+EYES  switch the screen on
+EYES  please switch the screen on
+EYES  buddy switch the screen on
+EYES  hey buddy switch the screen on
+EYES  could you switch the screen on
+EYES  can you switch the screen on
+EYES  would you please switch the screen on
+EYES  okay switch the screen on
+EYES  desk buddy switch the screen on
+EYES  now switch the screen on
+EYES  please buddy switch the screen on
+EYES  could you please switch the screen on
+EYES  come back
+EYES  please come back
+EYES  buddy come back
+EYES  hey buddy come back
+EYES  could you come back
+EYES  can you come back
+EYES  would you please come back
+EYES  okay come back
+EYES  desk buddy come back
+EYES  now come back
+EYES  please buddy come back
+EYES  could you please come back
+EYES  good morning
+EYES  please good morning
+EYES  buddy good morning
+EYES  hey buddy good morning
+EYES  could you good morning
+EYES  can you good morning
+EYES  would you please good morning
+EYES  okay good morning
+EYES  desk buddy good morning
+EYES  now good morning
+EYES  please buddy good morning
+EYES  could you please good morning
+EYES  wake the screen
+EYES  please wake the screen
+EYES  buddy wake the screen
+EYES  hey buddy wake the screen
+EYES  could you wake the screen
+EYES  can you wake the screen
+EYES  would you please wake the screen
+EYES  okay wake the screen
+EYES  desk buddy wake the screen
+EYES  now wake the screen
+EYES  please buddy wake the screen
+EYES  could you please wake the screen
+EYES  wake the display
+EYES  please wake the display
+EYES  buddy wake the display
+EYES  hey buddy wake the display
+EYES  could you wake the display
+EYES  can you wake the display
+EYES  would you please wake the display
+EYES  okay wake the display
+EYES  desk buddy wake the display
+EYES  now wake the display
+EYES  please buddy wake the display
+EYES  could you please wake the display
+EYES  back to normal
+EYES  please back to normal
+EYES  buddy back to normal
+EYES  hey buddy back to normal
+EYES  could you back to normal
+EYES  can you back to normal
+EYES  would you please back to normal
+EYES  okay back to normal
+EYES  desk buddy back to normal
+EYES  now back to normal
+EYES  please buddy back to normal
+EYES  could you please back to normal
+EYES  face mode
+EYES  please face mode
+EYES  buddy face mode
+EYES  hey buddy face mode
+EYES  could you face mode
+EYES  can you face mode
+EYES  would you please face mode
+EYES  okay face mode
+EYES  desk buddy face mode
+EYES  now face mode
+EYES  please buddy face mode
+EYES  could you please face mode
+EYES  wake buddy
+EYES  please wake buddy
+EYES  buddy wake buddy
+EYES  hey buddy wake buddy
+EYES  could you wake buddy
+EYES  can you wake buddy
+EYES  would you please wake buddy
+EYES  okay wake buddy
+EYES  desk buddy wake buddy
+EYES  now wake buddy
+EYES  please buddy wake buddy
+EYES  could you please wake buddy

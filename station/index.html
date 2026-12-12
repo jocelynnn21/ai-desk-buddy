@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desk Buddy · Current session</title>
+<style>@keyframes musicBounce{from{transform:translateY(0)}to{transform:translateY(-4px)}}body{margin:5vh auto;padding:0 5vw;max-width:920px;background:#101922;color:#eff7ff;font:16px/1.6 system-ui}small,b{color:#80ddc1}main,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:22px 0}article{background:#1c2935;padding:20px;border-radius:16px}strong{display:block;font:32px monospace;margin-top:8px}button{background:#97ead1;border:none;border-radius:8px;padding:12px;margin:5px;font-weight:bold;cursor:pointer}img{width:100%;border-radius:10px}p{color:#bdd0dc}h1{margin:4px 0}article{min-width:0;overflow-wrap:anywhere}table{border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:6px 14px;text-align:left}th{color:#80ddc1}</style>
+<small>DESK BUDDY   /   Current session</small><h1 id="state">Connecting…</h1>
+<h2 id="focusState" role="status">Checking phone activity…</h2><p id="activity"></p><p id="phoneEvidence"></p>
+<main id="focusTimes"></main>
+<small>Focus estimates time spent using the computer or reading and writing. Phone time starts after 3 seconds of continuous use. These timers skip uncertain or paused periods. Posture is tracked separately.</small>
+<article><b>Offline voice control</b>
+<p id="micState"></p><button onclick="cal('MIC_ON')">Unmute microphone</button><button onclick="cal('MIC_OFF')">Mute microphone</button>
+<p>Say Start or Resume to track, Pause or Take a break to pause.<br>Status shows your totals. Clock shows the time.<br>Sleep turns off the screen. Wake shows Buddy’s eyes.<br>Say Fishing or Game to play, and Quit to exit.<br>Say Music and Buddy dances to the beat it hears. Say Stop music or Quit to leave.<br>Say Home at any time to return to Buddy’s eyes.</p>
+<small>Buddy listens automatically on startup, even offline. Muting lasts until you unmute or the service restarts. Start activates the camera. Sleep and Pause keep the microphone on. Home cancels calibration. Audio stays in memory on the Pi.</small>
+<p id="lastVoice"></p></article>
+<article><b>Side view calibration</b>
+<p>Sit in your usual position with tracking on. Look at the screen for 8 seconds, then down at your desk for 8 seconds. Repeat if you move the camera.</p>
+<button onclick="cal('GUIDE')">Calibrate in 16 seconds</button><b id="guide" aria-live="polite"></b>
+<p id="evidence"></p>
+<button onclick="cal('HEART')">Pet Buddy ♥</button><button onclick="cal('WINK')">Wink</button><button onclick="cal('SMILE')">Smile</button></article>
+<article><b>Music mode</b>
+<p>Buddy records seven seconds, then shows the estimated tempo under its face. Say Music again to measure another clip. Below 70 BPM it relaxes, from 70 to 130 it grooves, and above 130 its eyes turn to flames.</p>
+<button onclick="cal('MUSIC')">Start music mode</button><button onclick="cal('END')">Stop music</button><button onclick="cal('HOME')">Home</button>
+<div id="musicEyes" style="font-size:36px;text-align:center"></div><strong id="musicBpm">–</strong><p id="musicMood"></p>
+<small>Uses the same microphone as voice control. Only the tempo and loudness are kept.</small></article>
+<article><b>Fishing pond</b>
+<p>Tap Go fishing. Tap the pond to place the hook, drag it, or move your hand sideways. Keep the hook still for a moment when a fish bites and it joins your aquarium.</p>
+<button onclick="playStars(false,'FISH')">Go fishing</button>
+<button onclick="playStars()">Play Star Catch</button><button onclick="stopStars()">Exit game</button>
+<p id="starHint" role="status"></p>
+<canvas hidden id="sky" width="768" height="384" aria-label="Game view" style="width:100%;background:#0a1221;border-radius:12px"></canvas>
+<small>In Star Catch, move your hand sideways to catch stars. Tracking pauses during play and resumes according to your previous settings. Start by voice to keep playing on the OLED after closing this page.</small>
+<h3>My aquarium</h3>
+<canvas id="tank" width="128" height="64" aria-label="Fish collection" style="width:100%;border-radius:12px;image-rendering:pixelated"></canvas>
+<p id="collection"></p><small>Coral fish earn 1 point, striped fish 2 and crownfish 5. The tank shows up to three of each species and counts every catch.</small></article>
+<script>
+let runId=0, watching=false, voiceGame=false;
+const board=document.getElementById('sky'),msg=document.getElementById('starHint');
+const species=['Coral fish','Striped fish','Crownfish'];
+const colors=['#ff906e','#64e6d4','#ffd65b'];
+const hints=['Line up the hook with a fish','Hold still for a moment','','Added to your aquarium','It got away. Try again'];
+const tank=document.getElementById('tank');
+let catches=[0,0,0], fishing=false;
+function fishSprite(c,x,y,i,dir,t){
+ c.save();c.translate(Math.round(x),Math.round(y));c.scale(dir,1);
+ const tail=Math.sin(t*7+i)>0?3:2;
+ c.fillStyle=colors[i];
+ c.fillRect(-4,-2,8,5);c.fillRect(-2,-3,5,7);c.fillRect(4,-1,1,3);
+ c.fillRect(-6,-1,2,3);c.fillRect(-8,-tail,2,tail*2+1);
+ c.fillStyle='#fff4cd';c.fillRect(1,-2,2,2);c.fillRect(-2,2,4,1);
+ c.fillStyle='#092439';c.fillRect(2,-2,1,1);
+ if(i===1){c.fillRect(-3,-2,1,5);c.fillRect(-1,-3,1,6)}
+ if(i===2){c.fillStyle='#ffe484';c.fillRect(-3,-5,7,1);for(let k=-3;k<=3;k+=3)c.fillRect(k,-7,1,2)}
+ c.restore();
+}
+function water(canvas,t){
+ const c=canvas.getContext('2d');
+ const gradient=c.createLinearGradient(0,0,0,64);
+ gradient.addColorStop(0,'#15617a');gradient.addColorStop(1,'#071a32');
+ c.fillStyle=gradient;c.fillRect(0,0,128,64);
+ for(let i=0;i<19;i++){
+  const x=(i*37)%128;
+  c.fillStyle='#73c7d9';c.fillRect(x,Math.floor(61-(t*(4+i%3)+i*13)%48),1,1);
+  c.fillStyle=i%2?'#197470':'#28988a';
+  for(let j=0;j<5+i%7;j++)c.fillRect(x+Math.round(Math.sin(t+i+j*.45)*j*.18),63-j,2,1);
+  c.fillStyle='#567687';c.fillRect(x+3,62,4,2);
+ }
+ return c;
+}
+function drawPond(g,t){
+ const [hook,phase,selected,left,score]=g;
+ const c=water(board,t);
+ c.fillStyle='#071a32';c.fillRect(0,0,128,11);
+ c.fillStyle=phase===2?'#ffe484':'#d3fff5';c.font='bold 8px monospace';
+ c.fillText(['AIM','HOLD','','CAUGHT','ESCAPED'][phase],3,8);
+ c.fillText(score+' PT',88,8);
+ if(phase===2)c.fillRect(0,10,128*left/100,2);
+ let depth=selected<0?38:23+14*selected;
+ if(phase===3)depth=Math.round(17+(depth-17)*left/100);
+ c.fillStyle='#cef7ff';c.fillRect(hook,11,1,depth-10);c.fillRect(hook-3,depth,3,1);c.fillRect(hook-3,depth-2,1,2);
+ c.fillStyle='#ff785e';c.fillRect(hook-2,12,5,3);
+ for(let i=0;i<3;i++){
+  const y=i===selected&&(phase===2||phase===3)?depth:23+14*i+Math.sin(t*3+i)*1.7;
+  fishSprite(c,Math.abs(g[5+i]),y,i,Math.sign(g[5+i]),t);
+ }
+}
+function drawTank(){
+ const t=performance.now()/1000,c=water(tank,t);
+ let slot=0;
+ for(let i=0;i<3;i++){
+  for(let j=0;j<Math.min(3,catches[i]);j++){
+   const angle=t*(.31+i*.05)+slot*2.4;
+   fishSprite(c,64+51*Math.sin(angle),14+slot%3*17+4*Math.cos(angle*2),i,Math.sign(Math.cos(angle)),t);
+   slot++;
+  }
+ }
+}
+setInterval(drawTank,80);
+function showFishing(on){
+ if(on===fishing)return;
+ fishing=on;
+ board.width=on?128:768;board.height=on?64:384;
+ board.style.imageRendering=on?'pixelated':'auto';
+ board.style.touchAction=on?'none':'auto';
+}
+let lastAim=0;
+function aim(e){
+ if(!fishing)return;
+ const rect=board.getBoundingClientRect();
+ const x=Math.max(0,Math.min(127,Math.round((e.clientX-rect.left)*128/rect.width)));
+ fetch('/AIM',{method:'POST',headers:{'X-Buddy':'1','X-Hook':String(x)}}).catch(()=>{msg.textContent='Lost connection to the hook'});
+}
+board.onpointerdown=e=>{if(fishing){board.setPointerCapture(e.pointerId);aim(e)}};
+board.onpointermove=e=>{if(e.buttons&&performance.now()-lastAim>60){lastAim=performance.now();aim(e)}};
+board.onpointerup=aim;
+async function postStar(k){
+ const r=await fetch('/'+k,{method:'POST',headers:{'X-Buddy':'1'},keepalive:true,signal:AbortSignal.timeout(2500)});
+ if(!r.ok)throw Error();
+}
+function stopStars(){
+ runId++;watching=false;voiceGame=false;board.hidden=true;showFishing(false);msg.textContent='Exiting game…';
+ postStar('END').catch(()=>msg.textContent='Could not exit. Please try again.');
+}
+async function playStars(attach=false,command="PLAY"){
+ watching=true;voiceGame=attach;
+ const id=++runId,begin=Date.now();let ping=0,seen=false;
+ let target=null,stamp=0,last=0,x=64;
+ function paint(now){
+ if(id!==runId||!playing)return;
+ requestAnimationFrame(paint);
+ if(!target)return;
+ if(fishing){drawPond(target.g,now/1000);return;}
+ const [goal,s,base,n,m,a]=target.g,c=board.getContext('2d');
+ x+=(goal-x)*(1-Math.exp(-Math.max(0,now-last)/22));last=now;
+ const y=Math.min(56,base+(a?Math.min(42,18+n)*Math.max(0,Math.min(100,now-stamp))/1000:0));
+ c.clearRect(0,0,768,384);c.fillStyle='#9cebd2';c.font='24px monospace';
+ c.fillText('STAR  '+n+'     MISS  '+m,22,29);
+ c.fillRect(x*6-84,366,174,16);c.fillRect(x*6-84,342,10,28);c.fillRect(x*6+80,342,10,28);
+ c.fillStyle='#ffda70';c.font='48px sans-serif';c.fillText('★',6*s-22,6*y+16);
+ }
+ let playing=true;
+ requestAnimationFrame(paint);
+ msg.textContent='Starting…';
+ try{
+ if(!attach)await postStar(command);
+ while(id===runId){
+ if(Date.now()-ping>900){await postStar('PING');ping=Date.now()}
+ const started=performance.now();
+ const d=await (await fetch('/status',{cache:'no-store',signal:AbortSignal.timeout(2500)})).json();
+ if(id!==runId)return;
+ if(d.game){
+ seen=true;voiceGame=!!d.voice_game;board.hidden=false;
+ showFishing(!!d.fishing);
+ const now=performance.now(),g=d.game;
+ if(!target || g[2]!==target.g[2] || g[5]!==target.g[5] || g[3]+g[4]!==target.g[3]+target.g[4])stamp=now;
+ target={g};
+ if(fishing){
+ const text=hints[g[1]]+(g[1]===3?' · '+species[g[2]]:'')+(d.camera_ok?'':' · Touch controls available');
+ if(msg.textContent!==text)msg.textContent=text;
+ }else msg.textContent=!d.camera_ok?'Waiting for camera':(g[5]?'Move sideways to catch stars':'Wave to start or resume')+' · Camera '+d.fps+' FPS · Latency '+Math.round(now-started)+' ms';
+ }else if(seen){
+ playing=false;watching=false;voiceGame=false;board.hidden=true;showFishing(false);msg.textContent='Game over';return;
+ }else if(Date.now()-begin>4000)throw Error();
+ await new Promise(r=>setTimeout(r,Math.max(1,33-(performance.now()-started))));
+ }
+ }catch{playing=false;if(runId===id){watching=false;board.hidden=true;showFishing(false);msg.textContent='Game unavailable. Check your connection or wait for calibration to finish.'}}
+}
+addEventListener('pagehide',()=>{if(!voiceGame&&!board.hidden)stopStars()});
+</script>
+<main id="cards"></main>
+<section><article><b>Tracking controls</b><p id="countingMode"></p><button onclick="cal('TOLERANT')">Tolerant mode</button><button onclick="cal('STRICT')">Strict mode</button><p>Pausing releases the camera. Device uptime continues.</p><button onclick="cal('PAUSE')">Pause tracking</button><button onclick="cal('RESUME')">Resume tracking</button></article>
+<article><b>OLED display</b><p id="mode">Waiting for device</p><button onclick="cal('STATS')">Stats</button><button onclick="cal('CLOCK')">Clock</button><button onclick="cal('EYES')">Buddy eyes</button><button onclick="cal('DARK')">Screen off</button></article></section>
+<button onclick="preview=!preview;this.textContent=preview?'Hide preview':'Show camera'">Show camera</button><section><article><img id="view" alt="Waiting for camera"><p id="info"></p></article>
+<article><b>Left camera calibration</b><p>Allow 3 seconds to get ready, then hold each pose for 5 seconds. Look naturally at the screen or desk. Save up to four samples per pose.</p>
+<button onclick="cal('UP')">Look at screen</button><button onclick="cal('DOWN')">Look down at desk</button><button onclick="if(confirm('Clear saved poses and keep recorded times?'))cal('RESET_POSES')">Reset poses</button><p id="note"></p><p id="refs"></p><button onclick="cal('EMPTY_SEAT')">Calibrate empty seat</button><p id="emptyRef"></p></article></section>
+<p id="rest"></p><p id="reasonTotals"></p><p>Posture estimates use your saved poses. An obscured face can go undetected. Signed-in devices can preview the camera. Frames stay in memory. Tracking continues when you close this page.</p>
+<script>
+let preview=false;const el=id=>document.getElementById(id), names={uptime:'Uptime',UP:'Looking up',DOWN:'Looking down',OTHER:'Other posture',UNCLEAR:'Uncertain',NO_FACE:'No face detected',CALIBRATE:'Calibrating',OFFLINE:'Offline',PAUSED:'Paused'};
+const reasonNames={missing_reference:'Calibrate both poses',overlapping_reference:'Reference poses are too similar',between_zones:'Between poses',clipped_face:'Face partly out of frame',poor_landmarks:'Too few facial landmarks',multiple_faces:'Multiple faces detected',side_angle:'Head turned too far',outside_reference:'Outside calibrated range',stabilizing:'Waiting for a steady pose',no_face:'Presence uncertain',estimated_nearest:'Closest saved pose',estimated_hold:'Using last pose',estimated_transition:'Waiting for new pose',estimated_presence:'Present, using last pose',equal_match:'Equal match'};
+const presenceNames={face:'Face',body:'Body',foreground:'Change from empty seat'};
+Object.assign(reasonNames,{trained_behavior:'Learned from recorded desk activities',uncertain_behavior:'Insufficient behavior evidence',body_only:'Body visible · head angle unknown',presence_only:'Movement detected · head angle unknown',ambiguous_outline:'Between calibrated outlines',outside_outline:'Outside calibrated outlines'});
+reasonNames.estimated_outline='Side profile match';reasonNames.need_outline='Person detected. Calibrate your side view.';reasonNames.equal_match='Both poses match equally';reasonNames.empty_match='Matches empty seat';
+function fmt(s){return [s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+async function cal(k){try{if(!(await fetch('/'+k,{method:'POST',headers:{'X-Buddy':'1'}})).ok)throw Error()}catch{alert('Command failed. Check your connection.')}}
+async function update(){try{let d=await (await fetch('/status')).json();if(!d.state)throw Error();
+catches=d.collection||[0,0,0];
+el('collection').textContent=catches.some(Boolean)?species.map((name,i)=>name+' × '+catches[i]).join('  '):'Your first catch will appear here.';
+if(d.voice_game&&d.game&&!watching)playStars(true);
+el('micState').textContent=({off:'Microphone off',loading:'Loading English voice model',listening:'● Listening for English commands',suspended:'Listening paused'})[d.voice]||d.voice||'';
+el('lastVoice').textContent=d.last_voice?'Last command  '+({HOME:'Home',MUSIC:'Music',FISH:'Fishing',REEL:'Reel in',PLAY:'Game',END:'Exit',RESUME:'Start',PAUSE:'Pause',CLOCK:'Clock',STATS:'Status',DARK:'Sleep',EYES:'Wake'})[d.last_voice]:'';
+el('guide').textContent=d.note|| (d.outline_ready?'Side view saved':'Side view needs calibration');
+el('evidence').textContent=d.distances?'Match distance · Smaller is closer · Up '+d.distances[0].toFixed(3)+'  Down '+d.distances[1].toFixed(3):(reasonNames[d.reason]||'');
+const focusNames={DISTRACTED:'Looking away',FOCUS:'Focused · Desk activity',PHONE:'Phone use detected',AWAY:'Possibly away',CHECKING:'Checking phone use',UNKNOWN:'Waiting for detection',ERROR:'Phone detection unavailable. Check the models and service logs.',INACTIVE:'Phone tracking paused'};
+el('focusState').textContent=focusNames[d.focus]||'Waiting for detection';
+const activities={computer:'Computer work',reading_writing:'Reading or writing',looking_away:'Looking away',phone:'Possible phone use',absent:'Possibly away',unknown:'Uncertain'};
+el('activity').textContent=d.behavior_error?'Behavior model unavailable · using camera rules':(activities[d.behavior]||'');
+el('phoneEvidence').textContent=({held:'Phone detected near a hand',visible:'Phone visible · hand contact unconfirmed'})[d.phone_evidence]||'';
+el('focusTimes').innerHTML=[['FOCUS','Estimated focus'],['PHONE','Phone use'],['DISTRACTED','Looking away'],['AWAY','Estimated time away']].map(([k,title])=>'<article>'+title+'<strong>'+fmt(d[k]||0)+'</strong></article>').join('');
+const needsProfile=!d.outline_ready&&['body_only','need_outline'].includes(d.reason);
+el('state').textContent=needsProfile?'Side view calibration needed':d.music?'Music mode':d.training?d.note:d.game?'Playing · Tracking paused':names[d.state];el('cards').innerHTML=['uptime','UP','DOWN'].map(k=>'<article>'+names[k]+'<strong>'+fmt(d[k])+'</strong></article>').join('');
+el('rest').textContent=Object.keys(names).slice(3).map(k=>names[k]+' '+fmt(d[k])).join('  ');
+el('info').textContent='Posture time '+fmt(d.UP+d.DOWN)+(d.presence?'  Presence signal · '+presenceNames[d.presence]:'')+(d.reason?'  '+(reasonNames[d.reason]||d.reason):'');
+const estimates=d.estimated_seconds||{};
+el('countingMode').textContent=(d.tolerant?'Tolerant mode':'Strict mode')+' · Estimated time · Up '+fmt(estimates.UP||0)+' / Down '+fmt(estimates.DOWN||0);
+el('refs').textContent=d.ref_counts?'Saved samples · Up '+d.ref_counts.UP+' / Down '+d.ref_counts.DOWN:'';
+el('note').textContent=d.note.startsWith('EMPTY ')?'Step out of view · '+d.note.slice(6):({retry:'Hold still and try again.',overlap:'Too similar to the other pose. Previous samples kept.',reset:'Poses cleared. Recorded times saved.','saved UP':'Screen pose saved','saved DOWN':'Desk pose saved','empty saved':'Empty seat saved','empty retry':'Step out of view and try again.'})[d.note]||d.note;
+el('emptyRef').textContent=d.empty_reference?'Empty seat saved. Repeat if you move the camera.':'Optional. Step out of view within 5 seconds to help Buddy detect partial views.';
+const reasons=Object.entries(d.reason_seconds||{}).filter(([,v])=>v>=1).sort((a,b)=>b[1]-a[1]).slice(0,5);
+el('reasonTotals').textContent=reasons.length?'Time by reason  '+reasons.map(([k,v])=>(reasonNames[k]||k)+' '+fmt(v)).join('  '):'';
+const moods={LISTEN:'Listening for a beat…',CHILL:'Chill · enjoying the melody',GROOVE:'Groove · happy dancing',FIRE:'Fire · full energy'};
+const eyes=el('musicEyes');
+eyes.textContent=d.music?({LISTEN:'●  ●',CHILL:'◡  ◡',GROOVE:'^  ^',FIRE:'🔥  🔥'})[d.music.mood]:'';
+eyes.style.animation=d.music&&d.music.bpm?'musicBounce '+(60/d.music.bpm)+'s ease-in-out infinite alternate':'none';
+el('musicBpm').textContent=d.music?(d.music.bpm?d.music.bpm+' BPM':d.music.phase==='recording'?(d.music.mic?'Listening · ':'Waiting for mic · ')+d.music.remaining+'s':d.music.phase==='analyzing'?'Analyzing…':'No clear beat'):'Off';
+el('musicMood').textContent=d.music?(d.music.bpm?moods[d.music.mood]:d.music.phase==='result'?'Say Music to try again.':''):'';
+const wanted=d.desired_display||(d.fishing?'FISH':d.game?'GAME':d.music?'MUSIC':d.mode);
+const displayNames={STATS:'Stats',CLOCK:'Clock',EYES:'Buddy eyes',DARK:'Screen off',FISH:'Fishing',GAME:'Star Catch',MUSIC:'Music'};
+const displayState=d.display===wanted?' · OLED confirmed':(['FISH','MUSIC'].includes(wanted)&&d.display==='STATS'?' · OLED text view':d.serial?' · Waiting for OLED response':' · Waiting for serial connection');
+el('mode').textContent=(displayNames[wanted]||wanted)+displayState;
+el('view').hidden=!preview;
+if(!preview||d.state==='OFFLINE'||d.state==='PAUSED')el('view').removeAttribute('src');else el('view').src='/view?t='+Date.now()
+}catch{el('state').textContent='Waiting for service';el('focusState').textContent='Waiting for detection'}setTimeout(update,750)}update()
+async function historyList(){
+ try{
+  const rows=await (await fetch('/history')).json();
+  el('history').replaceChildren();
+  for(const data of rows){
+   const row=el('history').insertRow();
+   row.insertCell().textContent=data.updated;
+   for(const key of ['uptime','UP','DOWN','FOCUS','PHONE','AWAY']){
+    row.insertCell().textContent=key in data?fmt(data[key]):'—';
+   }
+  }
+ }finally{setTimeout(historyList,15000)}
+}
+window.addEventListener('load',historyList)
+</script><h3>Last 30 sessions</h3>
+<div style="overflow:auto"><table><thead><tr><th>Last saved</th><th>Uptime</th><th>Looking up</th><th>Looking down</th><th>Focus</th><th>Phone</th><th>Away</th></tr></thead><tbody id="history"></tbody></table></div><script>
+function syncClock(){const d=new Date();fetch('/SYNC',{method:'POST',headers:{'X-Buddy':'1','X-Clock':String(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())}}).catch(()=>{})}
+syncClock();setInterval(syncClock,60000)
+</script></html>

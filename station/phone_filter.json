@@ -1,0 +1,195 @@
+{
+  "features": [
+    "confidence",
+    "log1p(100 * normalized_area)"
+  ],
+  "weights": [
+    2.529616089715952,
+    5.021204916057202
+  ],
+  "bias": -4.6367278262856955,
+  "threshold": 0.25,
+  "method": "Leave one training session out to select F1 threshold. Latest session per behavior per schema held out. P1 only. Frame filter only, before palm, pose and timing rules.",
+  "sessions": [
+    {
+      "id": "20261203T013959Z_92dd077f519d",
+      "test": false,
+      "rows": 300,
+      "sha256": "db85938040f04c184ee338b5f3bf8183c32073b533c632def3001e3682052e07"
+    },
+    {
+      "id": "20261203T014136Z_0d445332d4e0",
+      "test": false,
+      "rows": 300,
+      "sha256": "cd9e2adea67962cc952a4002d45034fea8f4a6b4e583cac6738a3c4995bd699d"
+    },
+    {
+      "id": "20261203T014310Z_bdd140d971cb",
+      "test": false,
+      "rows": 300,
+      "sha256": "3c859eb790b64189dbae71359d2bd23c316f652ebbc98bd669502fc21612ae45"
+    },
+    {
+      "id": "20261203T014439Z_1538dd3a2564",
+      "test": false,
+      "rows": 300,
+      "sha256": "25dc890bcc74938e7df87abd407c1e48f93de3895521ca27e53315ab2382841d"
+    },
+    {
+      "id": "20261203T015120Z_76470e230c9e",
+      "test": false,
+      "rows": 298,
+      "sha256": "6e0783240409643931532866910ee18ea7af8b797f7b581780a5415a1007a615"
+    },
+    {
+      "id": "20261206T021700Z_9816b801c5ef",
+      "test": false,
+      "rows": 300,
+      "sha256": "a01a1279455d7d73e1d11119536b817759c5804549fe51bda56b03bb2526773b"
+    },
+    {
+      "id": "20261206T021905Z_a1c0312795c2",
+      "test": false,
+      "rows": 300,
+      "sha256": "2b3f1b1da4582b6d37adb26b02e4564713d292542434b29b622c6a469d6093bf"
+    },
+    {
+      "id": "20261206T022109Z_97a27de41a79",
+      "test": false,
+      "rows": 300,
+      "sha256": "44281caec9b97ff47c96f3d3d28262c102fd8fc18d2f29f3aba2de68c668b10b"
+    },
+    {
+      "id": "20261206T022249Z_43e3639ee355",
+      "test": false,
+      "rows": 300,
+      "sha256": "0bedabe36571e3b5037839aff0f8beaaeb9690f893c6e90c11dcd9fc7cff7e73"
+    },
+    {
+      "id": "20261206T022501Z_f0701a40be31",
+      "test": false,
+      "rows": 299,
+      "sha256": "6f8da8ba6506dc13c3e64039c5e85cb54997dafda9fc4d23598fada332abfc13"
+    },
+    {
+      "id": "20261206T022804Z_934eb8e9dbeb",
+      "test": true,
+      "rows": 300,
+      "sha256": "6ad0812aaf0be90a282750757c938ab2f85644d81eeb5835ef6fd21086021878"
+    },
+    {
+      "id": "20261206T022936Z_ea3c54620235",
+      "test": true,
+      "rows": 300,
+      "sha256": "35dd47a47f7f23c9f2de7bbaad5c326125e91a958e83d372166dabf69f662f4b"
+    },
+    {
+      "id": "20261206T023134Z_60f6b765d318",
+      "test": true,
+      "rows": 300,
+      "sha256": "57663b88131a7b332c1748dc366b82c43f2b186ee6baa2aeedbd6bc5b06b9776"
+    },
+    {
+      "id": "20261206T023300Z_eaa9c5652593",
+      "test": true,
+      "rows": 300,
+      "sha256": "e5fb46c622ab482270f901b4ac3d669297b0f855338088a918be5a5b9100e448"
+    },
+    {
+      "id": "20261206T023456Z_728a8d1acb88",
+      "test": true,
+      "rows": 300,
+      "sha256": "0cf44e3cab09285c1e48517b4e15b093d689907f4f26a41bf8a125400a369b7a"
+    },
+    {
+      "id": "20261206T024558Z_f4f909bd95b4",
+      "test": false,
+      "rows": 225,
+      "sha256": "9eca9bf87c1257f578c4c3188c3fcc5637b8681d8ba0083cdf42aadcaaaf9593"
+    },
+    {
+      "id": "20261206T024736Z_cdaad0d14bc5",
+      "test": false,
+      "rows": 225,
+      "sha256": "0745c5c5d6f0bba555af946158a58e11fbc95e341262a5d844980156d8d5d486"
+    },
+    {
+      "id": "20261206T024854Z_7369252acc46",
+      "test": false,
+      "rows": 225,
+      "sha256": "a75bad4bd996a7f9e37d98cf66f9996397963178bb24bf25d1cc789800ceaaf0"
+    },
+    {
+      "id": "20261206T025023Z_242ae01db09a",
+      "test": false,
+      "rows": 225,
+      "sha256": "fbe1d431f61fa925b4299c282167818483f71be2c0aa598529a8e75c879d05ae"
+    },
+    {
+      "id": "20261206T025153Z_8131a3757730",
+      "test": false,
+      "rows": 225,
+      "sha256": "71f1a1a60d50b7d814eae11d717791e9f288b26b0b562edffeaaa2b61b76e9e1"
+    },
+    {
+      "id": "20261206T025353Z_0f58f93ef968",
+      "test": true,
+      "rows": 225,
+      "sha256": "4e7e84b48c44c875223f696dfef0ddc79c608f31fabb697b925e47105b375479"
+    },
+    {
+      "id": "20261206T025503Z_d9bf110631ef",
+      "test": true,
+      "rows": 225,
+      "sha256": "4722f3d81cb075729ff23f91bef524a5883659c6af09fcc6b7ddf4dee36d6f55"
+    },
+    {
+      "id": "20261206T025620Z_9824c4fb4282",
+      "test": true,
+      "rows": 225,
+      "sha256": "675e8a5a5704370b2dfb55bf4ec7689507dc443fa8e83f148fce5cfc6f8649c0"
+    },
+    {
+      "id": "20261206T025722Z_6eed8b6aeb29",
+      "test": true,
+      "rows": 225,
+      "sha256": "93268d73295078f07c22931a9a6e5641b7158a8acc7801c51f571f7097ac7c77"
+    },
+    {
+      "id": "20261206T030129Z_3d86da610685",
+      "test": true,
+      "rows": 225,
+      "sha256": "6538dc73b0cef2dddf84eb6e2c0fdf10ec9a1270b7a77cdde5969baf7db46a3a"
+    }
+  ],
+  "baseline": {
+    "precision": 0.9794117647058823,
+    "recall": 0.6342857142857142,
+    "f1": 0.7699421965317919,
+    "confusion_matrix": [
+      [
+        2093,
+        7
+      ],
+      [
+        192,
+        333
+      ]
+    ]
+  },
+  "tuned": {
+    "precision": 0.9881305637982196,
+    "recall": 0.6342857142857142,
+    "f1": 0.7726218097447796,
+    "confusion_matrix": [
+      [
+        2096,
+        4
+      ],
+      [
+        192,
+        333
+      ]
+    ]
+  }
+}
