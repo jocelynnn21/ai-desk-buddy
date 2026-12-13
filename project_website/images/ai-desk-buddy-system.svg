@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Helvetica,Arial,sans-serif"><title>AI Desk Buddy system architecture</title><rect width="900" height="360" fill="white"/><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#456477"/></marker></defs>
+<text x="450" y="40" text-anchor="middle" font-size="26" fill="#18384a">AI Desk Buddy system architecture</text>
+<rect x="25" y="85" width="195" height="75" rx="12" fill="#edf5f6" stroke="#8caeb7"/>
+<text x="122.5" y="115" text-anchor="middle" font-size="20" fill="#18384a">Webcam</text>
+<text x="122.5" y="140" text-anchor="middle" font-size="15" fill="#18384a">Desk video</text>
+<rect x="25" y="230" width="195" height="75" rx="12" fill="#edf5f6" stroke="#8caeb7"/>
+<text x="122.5" y="260" text-anchor="middle" font-size="20" fill="#18384a">Microphone</text>
+<text x="122.5" y="285" text-anchor="middle" font-size="15" fill="#18384a">Spoken commands</text>
+<rect x="280" y="58" width="300" height="270" rx="15" fill="#fafbfc" stroke="#98aeb8"/>
+<text x="430" y="86" text-anchor="middle" font-size="22" fill="#18384a">Raspberry Pi</text>
+<rect x="300" y="101" width="260" height="75" rx="12" fill="#edf5f6" stroke="#8caeb7"/>
+<text x="430.0" y="131" text-anchor="middle" font-size="20" fill="#18384a">Computer vision</text>
+<text x="430.0" y="156" text-anchor="middle" font-size="15" fill="#18384a">Posture, presence and phone use</text>
+<rect x="300" y="225" width="260" height="75" rx="12" fill="#edf5f6" stroke="#8caeb7"/>
+<text x="430.0" y="255" text-anchor="middle" font-size="20" fill="#18384a">Offline speech recognition</text>
+<text x="430.0" y="280" text-anchor="middle" font-size="15" fill="#18384a">Vosk command matching</text>
+<rect x="665" y="161" width="215" height="75" rx="12" fill="#edf5f6" stroke="#8caeb7"/>
+<text x="772.5" y="191" text-anchor="middle" font-size="20" fill="#18384a">Feather ESP32</text>
+<text x="772.5" y="216" text-anchor="middle" font-size="15" fill="#18384a">OLED display</text>
+<path d="M220 122H258V138H300" stroke="#456477" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M220 268H299" stroke="#456477" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M560 138H604V199H663" stroke="#456477" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M560 262H604V199" stroke="#456477" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="633" y="186" text-anchor="middle" font-size="14" fill="#18384a">USB</text>
+</svg>
