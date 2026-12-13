@@ -22,7 +22,7 @@ The [station guide](station/README.md) covers installation, calibration, and voi
 
 ## Vision experiments
 
-The root-level Python scripts, recordings, and trained classifiers document the earlier desktop experiments. In a single-participant evaluation, the schema-3 classifier correctly labeled 75.1% of held-out frames overall and 0.4% in the computer-use session. These scores describe raw predictions from that experiment. The deployed station’s voice recognition and end-to-end behavior require separate evaluation.
+The root-level Python scripts, recordings, and trained classifiers document the earlier desktop experiments. In a single-participant evaluation, the schema-3 classifier correctly labeled 75.1% of held-out frames overall. The score describes raw predictions from that experiment. The deployed station’s voice recognition and end-to-end behavior require separate evaluation.
 
 - [Dataset and evaluation](DATASET.md) documents the recordings, session split, and model limitations.
 - [Desktop experiment guide](VISION_EXPERIMENTS.md) preserves the original collection, training, live prediction, and early hardware instructions.
