@@ -14,6 +14,7 @@ On a configured Pi, the Desk Buddy service starts at boot. Once the microphone i
 | --- | --- |
 | **Start** | Starts activity detection. The Pi uses face, posture, presence, and phone cues to track time spent focused, using a phone, or away from the desk. |
 | **Clock** | Shows the time on the OLED. |
+| **Game** | Opens the star-catching game. Move your hand left or right to guide the on-screen paddle under falling stars. Say **Stop game** to exit. |
 | **Fishing** | Opens the fishing game. |
 | **Music** | Listens for seven seconds, estimates the beat, and displays the tempo and a matching expression. |
 | **Home** | Returns to Buddy’s animated eyes. |
