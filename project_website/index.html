@@ -86,8 +86,15 @@
 <h3>Distinguishing reading from phone use</h3>
 <p>Looking down can mean writing notes or checking a message. MediaPipe gives us head angles and eye positions. YOLO locates people and phones. We trained three random forests with 48 trees each to interpret these features. One uses three seconds of phone detections, another estimates posture, and the third handles frames with missing facial features.</p>
 <p>The station also checks whether a hand is near the phone. It waits for three seconds of sustained evidence before counting phone use or absence. When the behavior model cannot run on the processor, the station can still use calibrated posture and phone detection. The station tracks posture and activity separately. An uncertain posture reading can still coincide with an at-desk estimate. Activity timing pauses during calibration, games, and camera outages.</p>
+<h3>Calibrating the side view</h3>
+<p>From beside the laptop, the camera sometimes sees only part of a face. During a 16-second calibration, the student looks at the screen for eight seconds and down at the desk for eight seconds. The Pi saves a reference pattern of edges for each posture.</p>
+<p>When the camera detects a person but facial landmarks are unreliable, Buddy can compare the current outline with both references. If the two matches are too close or neither fits, it leaves the posture uncertain. Looking down alone does not count as phone use.</p>
+<h3>Running Buddy without a laptop</h3>
+<p>The Pi starts the application at boot and creates its own Wi-Fi hotspot. A student can connect a phone or laptop, open the dashboard in a browser, calibrate the camera, and review session history. Once tracking starts, it continues after the browser closes.</p>
+<h3>Offline voice control</h3>
+<p>The webcam microphone feeds 16 kHz mono audio to Vosk on the Pi. The command processor maps phrases such as “Begin,” “Let’s start,” and “Resume tracking” to the same action. “Clock” displays the time, and “Home” brings back Buddy’s eyes. Both commands work with the browser closed.</p>
 <h3>Enclosure and controls</h3>
-<p>We designed the blue case around the camera’s line of sight and the student’s view of the screen. The webcam clips to the top, the OLED faces forward, and openings leave the connectors accessible after assembly. Vosk recognizes short English commands offline. “Start” begins tracking, “Clock” shows the time, and “Home” brings back the eyes. Say “Game” to open the star-catching game, then move a hand left or right to guide the paddle under falling stars. Say “Fishing” to open the fishing game. Say “Home” to leave either game and return to Buddy’s eyes.</p>
+<p>We designed the blue case around the camera’s line of sight and the student’s view of the screen. The webcam clips to the top, the OLED faces forward, and openings leave the connectors accessible after assembly. Say “Game” to open the star-catching game, then move a hand left or right to guide the paddle under falling stars. Say “Fishing” to open the fishing game. Say “Home” to leave either game and return to Buddy’s eyes.</p>
 <div class="pair">
 <figure><a href="images/IMG_7832.jpg"><img src="images/IMG_7832.jpg" alt="Webcam mounted above the OLED clock and side opening" loading="lazy"></a><figcaption>Clock mode on the assembled prototype.</figcaption></figure>
 <figure><a href="images/IMG_7833.jpg"><img src="images/IMG_7833.jpg" alt="A hand held in front of Buddy’s camera" loading="lazy"></a><figcaption>During a break, a hand gesture steers the game.</figcaption></figure>
@@ -120,6 +127,20 @@
 <tbody><tr><td>YOLO candidates</td><td>7</td><td>192</td><td>63.4%</td></tr>
 <tr><td>After filtering</td><td>4</td><td>192</td><td>63.4%</td></tr></tbody></table>
 <p>These figures cover individual frames before the live hand, posture, and timing checks. A small or partly hidden phone can still be missed.</p>
+<h3>Offline voice tests</h3>
+<p>We sampled 120 phrases for each of the original six commands from a set of 1,632 examples. We synthesized the clips with two English voices and fed the audio directly into the recognizer on the Pi. A trial passed when the system returned only the intended command.</p>
+<table aria-label="Offline recognition of synthesized English commands">
+<thead><tr><th scope="col">Command</th><th scope="col">Clips tested</th><th scope="col">Correct</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>120</td><td>120</td></tr>
+<tr><td>Pause</td><td>120</td><td>120</td></tr>
+<tr><td>Status</td><td>120</td><td>120</td></tr>
+<tr><td>Clock</td><td>120</td><td>120</td></tr>
+<tr><td>Sleep</td><td>120</td><td>120</td></tr>
+<tr><td>Wake</td><td>120</td><td>120</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>720</strong></td><td><strong>720</strong></td></tr>
+</tbody></table>
+<p>All 720 clips matched their intended commands in this controlled test. The test bypassed the microphone. It did not measure recognition across human accents, background noise, or false triggers in conversation. <a href="assets/voice-trials.csv" download>Download the trial results (CSV)</a>.</p>
 <h3>Music tests</h3>
 <p>The tempo estimator returned the expected BPM for all six synthetic rhythms (60, 64, 100, 118, 150, and 172). The 64 and 118 BPM clips included offbeat hi-hats. Silence and a white-noise sample both returned zero. These controlled tests leave performance on real songs in noisy rooms open for evaluation.</p>
 <h3>What the timer can tell us</h3>
@@ -131,7 +152,7 @@
 <div class="container">
 <header><h2>References</h2></header>
 <p><strong>Project materials</strong><br>
-<a href="https://github.com/jocelynnn21/ai-desk-buddy">Team 40 source code</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/DATASET.md">Dataset and evaluation protocol</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/behavior.py">Behavior inference</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/music.py">Tempo estimator</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/test_music.py">Music tests</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/tree/main/station/feather">OLED firmware</a></p>
+<a href="https://github.com/jocelynnn21/ai-desk-buddy">Team 40 source code</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/DATASET.md">Dataset and evaluation protocol</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/behavior.py">Behavior inference</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/station.py">Station software</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/voice.py">Voice commands</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/music.py">Tempo estimator</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/test_music.py">Music tests</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/tree/main/station/feather">OLED firmware</a></p>
 <p><strong>Models and libraries</strong><br>
 <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker">MediaPipe Face Landmarker</a> · <a href="https://docs.ultralytics.com/models/yolo11/">Ultralytics YOLO11</a> · <a href="https://alphacephei.com/vosk/">Vosk offline speech recognition</a></p>
 </div>
@@ -170,11 +191,13 @@
     <h3>Tiduo Weng</h3>
     <span class="uni">TW3184</span>
     <ul class="roles">
-      <li>Phone detection</li>
-	  <li>System design &amp; integration</li>
-      <li>Facial feature extraction</li>
-      <li>OLED interface establishment</li>
-	  <li>Interactive games implementation</li>
+      <li>System integration &amp; Pi deployment</li>
+      <li>Phone detection &amp; posture calibration</li>
+      <li>Offline voice control</li>
+      <li>Wi-Fi &amp; web dashboard</li>
+      <li>ESP32 firmware &amp; OLED animations</li>
+      <li>Gesture-based games</li>
+      <li>System-wide testing &amp; debugging</li>
     </ul>
   </article>
 </div>
