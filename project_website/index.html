@@ -4,15 +4,16 @@
 	html5up.net | @n33co
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-		<title>Columbia University EECS E4764 IoT Project Report #0</title>
+		<title>AI Desk Buddy | Team 40 | Columbia EECS E4764</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
 		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+		<link rel="stylesheet" href="assets/css/report.css" />
 	</head>
 	<body>
 
@@ -26,27 +27,13 @@
 							<!-- <span class="image avatar48"><img src="images/avatar.jpg" alt="" /></span> -->
 							<h1 id="title">AI Desk Buddy</h1>
 							<p>Columbia University <br>
-								EECS E4764 Fall'26 <br>
+								EECS E4764 Fall 2026 <br>
 								Artificial Intelligence of Things<br>
 								Team 40 Project Report
 							</p>
 						</div>
 
-					<!-- Nav -->
-						<nav id="nav">
-							<!--
-
-								Prologue's nav expects links in one of two formats:
-
-								1. Hash link (scrolls to a different section within the page)
-
-								   <li><a href="#foobar" id="foobar-link" class="icon fa-whatever-icon-you-want skel-layers-ignoreHref"><span class="label">Foobar</span></a></li>
-
-								2. Standard link (sends the user to another page/site)
-
-								   <li><a href="http://foobar.tld" id="foobar-link" class="icon fa-whatever-icon-you-want"><span class="label">Foobar</span></a></li>
-
-							-->
+					<nav id="nav">
 							<ul>
 								<li><a href="#top" id="top-link" class="skel-layers-ignoreHref"><span class="icon fa-home">Abstract</span></a></li>
 								<li><a href="#motivation" id="motivation-link" class="skel-layers-ignoreHref"><span class="icon fa-th">Motivation</span></a></li>
@@ -61,204 +48,174 @@
 				</div>
 
 				<div class="bottom">
+  <ul class="icons">
+    <li><a href="https://youtu.be/SolK6DYESYM" class="icon fa-youtube-play"><span class="label">Project video</span></a></li>
+    <li><a href="https://github.com/jocelynnn21/ai-focus-buddy" class="icon fa-github"><span class="label">Source code</span></a></li>
+    <li><a href="mailto:lj2703@columbia.edu" class="icon fa-envelope"><span class="label">Email Langyuan Jia</span></a></li>
+  </ul>
+</div>
+</div>
+<div id="main">
+<section id="top" class="one dark cover">
+<div class="container">
+<h2 class="alt">AI Desk Buddy</h2>
+<p>How much of a study session do we actually spend at our desks without picking up a phone? We built a small robot that estimates that time, responds to voice commands, and shows a running summary on its face.</p>
+<a class="demo" href="https://youtu.be/SolK6DYESYM" aria-label="Play the AI Desk Buddy project video on YouTube"><img src="images/IMG_7830.jpg" alt="Blue AI Desk Buddy with a webcam and glowing eyes"><span>▶ &nbsp; Play demo</span></a>
+<a href="https://youtu.be/SolK6DYESYM">Watch on YouTube</a> &nbsp; · &nbsp; 3 min 07 sec
+<footer><a href="#motivation" class="button scrolly">Motivation</a></footer>
+</div>
+</section>
 
-					<!-- Social Icons -->
-						<ul class="icons">
-							<li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
-							<li><a href="#" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-							<li><a href="#" class="icon fa-github"><span class="label">Github</span></a></li>
-							<li><a href="#" class="icon fa-dribbble"><span class="label">Dribbble</span></a></li>
-							<li><a href="#" class="icon fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
+<section id="motivation" class="two">
+<div class="container">
+<header><h2>Motivation</h2></header>
+<p>When we study at home, a quick glance at a phone can turn into a long break. We often find it easier to stay on task when someone else is studying beside us. We wanted to bring a little of that accountability to a desk where we work alone.</p>
+<p>A stopwatch keeps running even when we walk away. We wanted to ask “Status” and see how much time we had spent at the desk, on the phone, or away. Putting the answer on Buddy’s face lets us check without unlocking the very device that distracts us.</p><div class="pair">
+<figure><a href="images/IMG_7837.jpg"><img src="images/IMG_7837.jpg" alt="A student typing beside the prototype with its rear connections exposed" loading="lazy"></a><figcaption>Buddy faces the student from the side of the laptop.</figcaption></figure>
+<figure><a href="images/IMG_7831.jpg"><img src="images/IMG_7831.jpg" alt="Front view of the blue enclosure and OLED eyes" loading="lazy"></a><figcaption>The OLED doubles as Buddy’s face and a study timer.</figcaption></figure>
+</div>
+</div>
+</section>
 
-				</div>
+<section id="system" class="three">
+<div class="container">
+<header><h2>System</h2></header>
+<h3>From camera to display</h3>
+<p>A USB webcam supplies video and 16 kHz mono audio to a Raspberry Pi 4. The Pi runs the vision and audio software locally and sends display updates over USB serial to a Feather ESP32 V2. The Feather draws each frame on an OLED over I²C. A browser on the local network can read session history and send commands over HTTP. Voice control keeps working with the browser closed.</p>
+<figure><a href="images/architecture.png"><img src="images/architecture.png" alt="Camera, microphone and labeled training data feed the Pi. The Pi connects to the Feather display and browser panel." loading="lazy"></a><figcaption>System architecture. Select the diagram to open it at full resolution.</figcaption></figure>
+<h3>Distinguishing reading from phone use</h3>
+<p>Looking down can mean writing notes or checking a message. MediaPipe gives us head angles and eye positions. YOLO locates people and phones. We trained three random forests with 48 trees each to interpret these features. One uses three seconds of phone detections, another estimates posture, and the third handles frames with missing facial features.</p>
+<p>The station also checks whether a hand is near the phone. It waits for three seconds of sustained evidence before counting phone use or absence. When the behavior model cannot run on the processor, the station can still use calibrated posture and phone detection. The station tracks posture and activity separately. An uncertain posture reading can still coincide with an at-desk estimate. Activity timing pauses during calibration, games, and camera outages.</p>
+<h3>Enclosure and controls</h3>
+<p>We designed the blue case around the camera’s line of sight and the student’s view of the screen. The webcam clips to the top, the OLED faces forward, and openings leave the connectors accessible after assembly. Vosk recognizes short English commands offline. “Start” begins tracking, “Clock” shows the time, and “Home” brings back the eyes. Say “Game” to open the star-catching game, then move a hand left or right to guide the paddle under falling stars. Say “Fishing” to open the fishing game. Say “Home” to leave either game and return to Buddy’s eyes.</p>
+<div class="pair">
+<figure><a href="images/IMG_7832.jpg"><img src="images/IMG_7832.jpg" alt="Webcam mounted above the OLED clock and side opening" loading="lazy"></a><figcaption>Clock mode on the assembled prototype.</figcaption></figure>
+<figure><a href="images/IMG_7833.jpg"><img src="images/IMG_7833.jpg" alt="A hand held in front of Buddy’s camera" loading="lazy"></a><figcaption>During a break, a hand gesture steers the game.</figcaption></figure>
+</div>
+<h3>How Buddy hears a beat</h3>
+<p>Say “Music” and Buddy records seven seconds of sound. The Pi measures sudden increases in energy in three frequency bands, then uses autocorrelation to find the interval at which those changes repeat. It gives bass more weight than treble so that a fast hi-hat is less likely to double the estimated beat.</p>
+<p>Buddy holds the result on screen in beats per minute (BPM). Below 70 BPM it shows CHILL, from 70 through 130 it shows GROOVE, and above 130 it shows FIRE.</p>
+<div class="pair">
+<figure><a href="images/IMG_7836.jpg"><img src="images/IMG_7836.jpg" alt="Buddy beside a laptop playing music" loading="lazy"></a><figcaption>The same webcam microphone handles speech and music.</figcaption></figure>
+<figure><a href="images/IMG_7838.jpg"><img src="images/IMG_7838.jpg" alt="OLED with smiling eyes, a tempo reading and GROOVE" loading="lazy"></a><figcaption>Buddy pairs its tempo estimate with an expression.</figcaption></figure>
+</div>
+</div>
+</section>
 
-			</div>
+<section id="results" class="two">
+<div class="container">
+<header><h2>Results</h2></header>
+<h3>A study session at the desk</h3>
+<p>In the video, the student asks for <a href="https://youtu.be/SolK6DYESYM?t=68">a status update (1:08)</a>, then <a href="https://youtu.be/SolK6DYESYM?t=85">leaves the desk (1:25)</a>. Buddy starts counting time away. The student can later review <a href="https://youtu.be/SolK6DYESYM?t=136">past sessions (2:16)</a> or switch to <a href="https://youtu.be/SolK6DYESYM?t=153">music mode (2:33)</a>.</p>
+<div class="pair phones">
+<figure><a href="images/IMG_7840.PNG"><img src="images/IMG_7840.PNG" alt="Current session with 7 minutes 43 seconds of estimated focus, no phone time and 8 seconds away" loading="lazy"></a><figcaption>The current session shows separate totals even when the latest reading is uncertain.</figcaption></figure>
+<figure><a href="images/IMG_7843.PNG"><img src="images/IMG_7843.PNG" alt="Mobile dashboard listing timestamps and durations for saved sessions" loading="lazy"></a><figcaption>The history view shows up to 30 recent records, with one record per Raspberry Pi boot.</figcaption></figure>
+</div>
+<h3>Vision experiments</h3>
+<p>We collected 6,747 labeled samples across 25 sessions with one participant. We held out whole sessions so that neighboring frames from one recording would stay together. The two experiments below used different test sets.</p>
+<p><strong>Activity classification.</strong> In an early experiment using 10 sessions (2,250 frames), we held out the latest session for each of five activities. The model labeled 75.1% of test frames correctly overall, but only 0.4% of computer-use frames. This makes computer work a priority for further testing.</p>
+<p><strong>Phone detection.</strong> We trained a logistic regression filter on the detector’s confidence and the relative size of the phone box. On 2,625 held-out frames, including 525 labeled for phone use, the filter removed three false positives. It could not recover phones the detector missed.</p>
+<table aria-label="Frame-level phone detection before hand, posture and timing checks">
+<thead><tr><th scope="col">Detection stage</th><th scope="col">False positives</th><th scope="col">Missed frames</th><th scope="col">Recall</th></tr></thead>
+<tbody><tr><td>YOLO candidates</td><td>7</td><td>192</td><td>63.4%</td></tr>
+<tr><td>After filtering</td><td>4</td><td>192</td><td>63.4%</td></tr></tbody></table>
+<p>These figures cover individual frames before the live hand, posture, and timing checks. A small or partly hidden phone can still be missed.</p>
+<h3>Music tests</h3>
+<p>The tempo estimator returned the expected BPM for all six synthetic rhythms (60, 64, 100, 118, 150, and 172). The 64 and 118 BPM clips included offbeat hi-hats. Silence and a white-noise sample both returned zero. These controlled tests leave performance on real songs in noisy rooms open for evaluation.</p>
+<h3>What the timer can tell us</h3>
+<p>Buddy estimates focus from visible signs of desk activity, including whether the student is present and using a phone. When the behavior model is active, it can also classify looking away as distraction. A student could still be daydreaming or browsing on a laptop. To find out whether Buddy changes study habits, we would compare sessions with and without visible feedback across more students, using independent observations of phone use and time away.</p>
+</div>
+</section>
 
-		<!-- Main -->
-			<div id="main">
+<section id="references" class="three">
+<div class="container">
+<header><h2>References</h2></header>
+<p><strong>Project materials</strong><br>
+<a href="https://github.com/jocelynnn21/ai-desk-buddy">Team 40 source code</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/DATASET.md">Dataset and evaluation protocol</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/behavior.py">Behavior inference</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/music.py">Tempo estimator</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/blob/main/station/test_music.py">Music tests</a> · <a href="https://github.com/jocelynnn21/ai-desk-buddy/tree/main/station/feather">OLED firmware</a></p>
+<p><strong>Models and libraries</strong><br>
+<a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker">MediaPipe Face Landmarker</a> · <a href="https://docs.ultralytics.com/models/yolo11/">Ultralytics YOLO11</a> · <a href="https://alphacephei.com/vosk/">Vosk offline speech recognition</a></p>
+</div>
+</section>
 
-				<!-- Intro -->
-					<section id="top" class="one dark cover">
-						<div class="container">
+<section id="team" class="two">
+<div class="container">
+<header><h2>Our Team</h2></header>
+<div class="members">
+  <article class="item">
+    <h3>Yexuan He</h3>
+    <span class="uni">YH4048</span>
+    <ul class="roles">
+	  <li>Data collection design &amp; execution</li>
+	  <li>System design &amp; integration</li>
+      <li>Phone detection</li>
+      <li>Facial feature extraction</li>
+      <li>OLED interface establishment</li>
+<li>Debugging for phone detection, facial feature extraction, and the OLED interface</li>
 
-								<iframe width="560" height="315" src="https://www.youtube.com/embed/_AlcRoqS65E" frameborder="0" allowfullscreen></iframe>
+    </ul>
+  </article>
+  <article class="item">
+    <h3>Langyuan Jia</h3>
+    <span class="uni">LJ2703</span>
+    <ul class="roles">
+      <li>Phone detection debugging</li>
+      <li>Facial feature extraction debugging</li>
+      <li>OLED interface refinements</li>
+      <li>Music tempo detection</li>
+      <li>3D case design &amp; assembly</li>
+      <li>Demo video production</li>
+    </ul>
+  </article>
+  <article class="item">
+    <h3>Tiduo Weng</h3>
+    <span class="uni">TW3184</span>
+    <ul class="roles">
+      <li>Phone detection</li>
+	  <li>System design &amp; integration</li>
+      <li>Facial feature extraction</li>
+      <li>OLED interface establishment</li>
+	  <li>Interactive games implementation</li>
+    </ul>
+  </article>
+</div>
+</div>
+</section>
 
-								<h2 class="alt">AI Desk Buddy: A Computer Vision–Based Focus Assistant for Students</h2>
-								<p>Project Wonderland is a blah blah blah</p>
-								<p>(Abstract here)</p>
-
-
-							<footer>
-								<a href="#motivation" class="button scrolly">Motivation</a>
-							</footer>
-
-						</div>
-					</section>
-
-				<!-- Portfolio -->
-					<section id="motivation" class="two">
-						<div class="container">
-
-							<header>
-								<h2>Motivation</h2>
-							</header>
-
-							<p align="left">You can choose to use photos or figures to help</p>
-
-
-
-						</div>
-					</section>
-
-
-					<section id="system" class="three">
-						<div class="container">
-
-							<header>
-								<h2>System</h2>
-							</header>
-
-							<h3 align="left">Architecture</h3>
-
-							<p align="left">A Raspberry Pi processes two inputs from the desk: video from the webcam and spoken commands from its microphone. The video helps the Pi track desk activity, while speech lets the student choose what Buddy displays. The Pi sends updates over USB serial to a Feather ESP32, which draws the selected view on an OLED screen.</p>
-
-							<figure><img src="images/ai-desk-buddy-system.svg" alt="Webcam and microphone inputs feed vision processing and offline speech recognition on the Raspberry Pi. The Pi sends display updates to the Feather ESP32 over USB." style="display:block;width:100%;height:auto"><figcaption>Figure 1. Vision and voice processing on the Raspberry Pi and visual feedback on the desk display.</figcaption></figure>
-
-							<h3 align="left">Technical Components</h3>
-
-							<p align="left">The vision software uses face and body cues to track posture and presence, and checks for a phone near the student’s hand. The Pi keeps separate time totals for focus, phone use, and time away from the desk. For voice control, an English Vosk model runs locally on the Pi. It listens for a small set of commands and works offline, even when the browser dashboard is closed.</p>
-
-							<h3 align="left">Prototype</h3>
-
-							<p align="left">A student can say “Clock” to check the time, “Fishing” to open the fishing game, or “Home” to return to Buddy’s animated eyes. Saying “Game” launches the star-catching game on the OLED. The camera tracks the player’s hand as it moves left or right, steering a paddle beneath falling stars. Activity tracking pauses during play and resumes its previous setting when the player says “Stop game.” Saying “Music” starts a seven-second listening period. The Pi estimates the beat and the OLED shows the tempo and a matching expression. The statistics view shows how much time the student has spent focused, using a phone, or away from the desk. <a href="https://github.com/jocelynnn21/ai-focus-buddy/tree/main/station">Prototype implementation</a></p>
-
-						</div>
-					</section>
-
-
-					<section id="results" class="two">
-						<div class="container">
-
-							<header>
-								<h2>Results</h2>
-							</header>
-
-							<p align="left">In an early evaluation of the vision classifier, one participant contributed 10 recordings (2,250 labeled frames). The latest recording for each of five activities was held out for testing. The classifier correctly labeled 75.1% of held-out frames overall. These figures measure raw frame-level predictions from the earlier model. Voice recognition and end-to-end performance of the Raspberry Pi prototype were outside the scope of this evaluation. <a href="https://github.com/jocelynnn21/ai-focus-buddy/blob/main/DATASET.md">Dataset and evaluation protocol</a></p>
-
-
-							<article class="item">
-								<a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
-								<header>
-									<h3>Caption</h3>
-								</header>
-							</article>
-
-
-						</div>
-					</section>
-
-					<section id="references" class="three">
-						<div class="container">
-
-							<header>
-								<h2>References</h2>
-							</header>
-
-							<p align="left">Blah blah blah</p>
-
-						</div>
-					</section>
-
-
-				<!-- About Me -->
-					<section id="team" class="two">
-						<div class="container">
-
-							<header>
-								<h2>Our Team</h2>
-							</header>
-
-							<!-- <a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a> -->
-
-
-							<div class="row">
-								<div class="4u 12u$(mobile)">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-										<header>
-											<h3>Jocelyn He</h3>
-											<p>Worked on phone detection and facial feature extraction; implemented the OLED interface</p>
-										</header>
-									</article>
-								</div>
-								<div class="4u 12u$(mobile)">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-										<header>
-											<h3>Team Member</h3>
-											<p>Description and link</p>
-										</header>
-									</article>
-								</div>
-								<div class="4u$ 12u$(mobile)">
-									<article class="item">
-										<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
-										<header>
-											<h3>Team Member</h3>
-											<p>Description and link</p>
-										</header>
-									</article>
-								</div>
-							</div>
-
-						</div>
-					</section>
-
-				<!-- Contact -->
-					<section id="contact" class="four">
-						<div class="container">
-
-							<header>
-								<h2>Contact</h2>
-							</header>
-
-							<p align="left">
-								<strong>Contact Name 1: </strong>email here</br>
-								<strong>Contact Name 2: </strong>email here</br>
-								<strong>Other Contact Information: </strong>other contact info</br>
-							</br>
-								<strong>Columbia University </strong><a href="http://www.ee.columbia.edu">Department of Electrical Engineering</a><br>
-								<!-- <strong>Class Website:</strong>
-									<a href="https://edblogs.columbia.edu/eecs4764-001-2019-3/">Columbia University EECS E4764 Fall '22 IoT</a></br> -->
-								<strong>Instructor:</strong> <a href="https://www.engineering.columbia.edu/faculty-staff/directory/xiaofan-fred-jiang">Professsor Xiaofan (Fred) Jiang</a>
-							</p>
-
-
-							<!-- <form method="post" action="#">
-								<div class="row">
-									<div class="6u 12u$(mobile)"><input type="text" name="name" placeholder="Name" /></div>
-									<div class="6u$ 12u$(mobile)"><input type="text" name="email" placeholder="Email" /></div>
-									<div class="12u$">
-										<textarea name="message" placeholder="Message"></textarea>
-									</div>
-									<div class="12u$">
-										<input type="submit" value="Send Message" />
-									</div>
-								</div>
-							</form> -->
-
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Footer -->
+<section id="contact" class="four">
+<div class="container">
+<header><h2>Contact</h2></header>
+<p><strong>Yexuan He</strong> &nbsp; <a href="mailto:yh4048@columbia.edu">yh4048@columbia.edu</a><br>
+<strong>Langyuan Jia</strong> &nbsp; <a href="mailto:lj2703@columbia.edu">lj2703@columbia.edu</a><br>
+<strong>Tiduo Weng</strong> &nbsp; <a href="mailto:tw3184@columbia.edu">tw3184@columbia.edu</a></p>
+<p>Columbia University · <a href="https://www.ee.columbia.edu/">Department of Electrical Engineering</a><br>
+EECS E4764 · Artificial Intelligence of Things · Fall 2026<br>
+Instructor · <a href="https://www.engineering.columbia.edu/faculty-staff/directory/xiaofan-fred-jiang">Professor Xiaofan (Fred) Jiang</a></p>
+</div>
+</section>
+</div>
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  document.querySelector('.demo').addEventListener('click', function(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.title = 'AI Desk Buddy project demonstration';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.src = 'https://www.youtube.com/embed/SolK6DYESYM?autoplay=1';
+    const player = document.createElement('div');
+    player.className = 'demo';
+    player.appendChild(frame);
+    this.replaceWith(player);
+  });
+}
+</script>
+<!-- Footer -->
 			<div id="footer">
 
 				<!-- Copyright -->
 					<ul class="copyright">
-						<li>&copy; IoT Project | All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+						<li>&copy; Team 40 · AI Desk Buddy</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
 					</ul>
 
 			</div>
